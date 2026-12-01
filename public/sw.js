@@ -1,6 +1,7 @@
 // Offline use. The app shell is fetched from the network when online, and built files are cached once
 // fetched. Built file names carry a content hash, so a cached file is never stale. Only same-origin GET requests are cached.
-const CACHE = 'practice-shell-v1'
+const CACHE = 'certrun-shell-v1'
+const SCOPE = self.registration.scope
 
 self.addEventListener('install', () => self.skipWaiting())
 self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()))
@@ -15,15 +16,15 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          caches.open(CACHE).then((cache) => cache.put('/', response.clone()))
+          caches.open(CACHE).then((cache) => cache.put(SCOPE, response.clone()))
           return response
         })
-        .catch(() => caches.match('/')),
+        .catch(() => caches.match(SCOPE)),
     )
     return
   }
 
-  if (url.pathname.startsWith('/assets/')) {
+  if (url.pathname.includes('/assets/')) {
     event.respondWith(
       caches.open(CACHE).then(async (cache) => {
         const hit = await cache.match(request)
