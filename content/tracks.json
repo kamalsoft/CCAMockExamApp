@@ -1,0 +1,38 @@
+{
+  "tracks": [
+    {
+      "id": "associate",
+      "name": "Claude Associate",
+      "summary": "Redesign your own work with Claude and show others how.",
+      "status": "live",
+      "mock": true
+    },
+    {
+      "id": "developer",
+      "name": "Claude Developer",
+      "summary": "Build, evaluate, and ship agents on Claude.",
+      "status": "live",
+      "mock": true
+    },
+    {
+      "id": "architect",
+      "name": "Claude Certified Architect",
+      "summary": "Qualify a customer opportunity, design the Claude architecture, and explain your choices.",
+      "status": "live"
+    },
+    {
+      "id": "forward-deployed-engineer",
+      "name": "Claude Forward Deployed Engineer",
+      "summary": "Take a customer from first use case to a working pilot, on site.",
+      "status": "live",
+      "mock": true
+    },
+    {
+      "id": "sales",
+      "name": "Claude Sales",
+      "summary": "Pitch Claude, prove its value with a pilot, and grow the account.",
+      "status": "live",
+      "mock": true
+    }
+  ]
+}

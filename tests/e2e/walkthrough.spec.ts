@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test'
-import { withName } from './session.ts'
+import { signedIn } from './session.ts'
 
 test('browse to the d1 walkthrough and on to its lab', async ({ page }) => {
-  await withName(page)
-  await page.goto('/')
+  await signedIn(page)
+  await page.goto('/#track')
   await page.getByRole('link', { name: 'Walkthroughs' }).click()
   // Every domain has a walkthrough now, so the index lists five links and nothing "coming soon".
   await expect(page.getByRole('main').getByRole('listitem').getByRole('link')).toHaveCount(5)
@@ -25,6 +25,7 @@ test('browse to the d1 walkthrough and on to its lab', async ({ page }) => {
 })
 
 test('a concept link in an explanation opens its walkthrough section, and back returns to the drill', async ({ page }) => {
+  await signedIn(page)
   await page.goto('#drill')
   await page.getByLabel(/Agentic Architecture & Orchestration/).check()
   await page.getByRole('button', { name: 'Start drill' }).click()

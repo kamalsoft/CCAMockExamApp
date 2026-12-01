@@ -1,4 +1,8 @@
 import { expect, test, type Page } from '@playwright/test'
+import { signedIn } from './session.ts'
+
+test.beforeEach(async ({ page }) => signedIn(page))
+
 
 const visibleOption = (page: Page) => page.locator('fieldset:visible input').first()
 const condition = (page: Page, label: RegExp) => page.getByRole('listitem').filter({ hasText: label })
@@ -52,13 +56,15 @@ test('lab checks and walkthrough visits persist across reloads', async ({ page }
   await page.goto('/#lab-d1')
   await page.getByLabel(/I ran npm run check/).check()
   await page.goto('/#walkthrough-d2')
-  await expect(page.getByRole('heading', { level: 2, name: 'Tool Design & MCP Integration' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 2, name: 'Tool Design & Model Context Protocol Integration' })).toBeVisible()
+  // The visit is saved a moment after the page shows, so wait for the save before reloading.
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('cca-progress-v1') ?? '')).toContain('walkthroughsSeen')
 
   await page.reload()
   await page.goto('/#progress')
   await expect(condition(page, /Complete every lab/)).not.toContainText('Agentic Architecture & Orchestration')
-  await expect(condition(page, /Complete every lab/)).toContainText('Tool Design & MCP Integration')
-  await expect(condition(page, /Read every walkthrough/)).not.toContainText('Tool Design & MCP Integration')
+  await expect(condition(page, /Complete every lab/)).toContainText('Tool Design & Model Context Protocol Integration')
+  await expect(condition(page, /Read every walkthrough/)).not.toContainText('Tool Design & Model Context Protocol Integration')
 
   await page.goto('/#lab-d1')
   await expect(page.getByLabel(/I ran npm run check/)).toBeChecked()

@@ -1,7 +1,8 @@
 import { useId } from 'react'
 import type { Question } from '../lib/schema.ts'
 
-export const button = 'rounded bg-blue-700 px-4 py-2 font-medium text-white hover:bg-blue-800 disabled:bg-gray-400'
+export const button = 'rounded-md bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent-strong disabled:cursor-not-allowed disabled:bg-line-strong'
+export const secondary = 'rounded-md border border-line-strong bg-surface px-4 py-2 text-sm font-medium text-ink hover:bg-paper disabled:text-muted'
 
 // Scenario, question and answer inputs: radios for single answers, checkboxes for multi.
 export function QuestionCard({ question, selected, onChange, disabled = false }: {

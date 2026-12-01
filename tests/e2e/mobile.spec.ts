@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { withName } from './session.ts'
+import { signedIn } from './session.ts'
 
 // Phone widths: no page should scroll sideways. 360px, Google Pixel 7 and iPhone 14 viewports.
 const phones = [
@@ -13,7 +13,7 @@ for (const phone of phones) {
   for (const route of routes) {
     test(`no horizontal scroll on ${phone.name}: ${route}`, async ({ page }) => {
       await page.setViewportSize({ width: phone.width, height: phone.height })
-      await withName(page)
+      await signedIn(page)
       await page.goto(`/${route}`)
       await page.waitForLoadState('networkidle')
       const overflow = await page.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth')
@@ -23,8 +23,8 @@ for (const phone of phones) {
 
   test(`domain links are shown on ${phone.name}`, async ({ page }) => {
     await page.setViewportSize({ width: phone.width, height: phone.height })
-    await withName(page)
-    await page.goto('/')
+    await signedIn(page)
+    await page.goto('/#track')
     for (const d of ['d1', 'd2', 'd3', 'd4', 'd5']) {
       await expect(page.locator(`a[href="#drill?domain=${d}"]`)).toBeVisible()
     }

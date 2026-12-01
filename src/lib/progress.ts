@@ -41,18 +41,20 @@ export const emptyProgress = (): Progress => ({ attempts: [], labsCompleted: {},
 /** Where progress lives. localStorage today; a backend can implement the same interface later. */
 export type ProgressRepository = { load(): Progress; save(progress: Progress): void }
 
-const KEY = 'cca-progress-v1'
+// The Architect track keeps the key it had before tracks existed, so its saved progress needs no migration.
+const keyFor = (trackId: string) => (trackId === 'architect' ? 'cca-progress-v1' : `cca-progress-${trackId}-v1`)
 
 type StorageLike = { getItem(key: string): string | null; setItem(key: string, value: string): void }
 
-export function localStorageRepository(custom?: StorageLike): ProgressRepository {
+export function localStorageRepository(trackId: string, custom?: StorageLike): ProgressRepository {
+  const key = keyFor(trackId)
   // Looked up lazily: even reading localStorage throws when site data is blocked.
   const storage = () => custom ?? (globalThis as unknown as { localStorage: StorageLike }).localStorage
   return {
     load() {
       // Stored data is user-controlled and may be stale or corrupt: validate it, and start fresh if it's unusable.
       try {
-        const parsed = ProgressSchema.safeParse(JSON.parse(storage().getItem(KEY) ?? 'null'))
+        const parsed = ProgressSchema.safeParse(JSON.parse(storage().getItem(key) ?? 'null'))
         return parsed.success ? parsed.data : emptyProgress()
       } catch {
         return emptyProgress()
@@ -60,7 +62,7 @@ export function localStorageRepository(custom?: StorageLike): ProgressRepository
     },
     save(progress) {
       try {
-        storage().setItem(KEY, JSON.stringify(progress))
+        storage().setItem(key, JSON.stringify(progress))
       } catch {
         // Storage can be full or blocked (private mode). Progress then lasts for this visit only.
       }

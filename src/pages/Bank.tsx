@@ -21,21 +21,21 @@ export function Bank({ domains, questions, bank }: Props) {
     <section aria-labelledby="bank-heading">
       <div className="flex items-center justify-between">
         <h2 id="bank-heading" className="text-xl font-semibold">Question Bank</h2>
-        <a href="#home" className="text-sm text-gray-600 hover:text-blue-700">← Home</a>
+        <a href="#track" className="text-sm text-muted hover:text-accent">Back to overview</a>
       </div>
 
       <div className="mt-4">
-        <p className="text-sm text-gray-600">
+        <p className="text-sm text-muted">
           Bank version {bank.version}, published {bank.published_at}.
         </p>
-        <p className="mt-2 text-sm text-gray-600">
+        <p className="mt-2 text-sm text-muted">
           {questions.length} total questions covering {domains.length} domains.
         </p>
       </div>
 
       <button
         type="button"
-        className="mt-4 rounded border border-gray-400 px-4 py-2 font-medium hover:bg-gray-100"
+        className="mt-4 rounded border border-line-strong px-4 py-2 font-medium hover:bg-paper"
         onClick={() => setShowDetails(!showDetails)}
       >
         {showDetails ? 'Hide domain breakdown' : 'View domain breakdown'}
@@ -65,9 +65,9 @@ export function Bank({ domains, questions, bank }: Props) {
       <div className="mt-6">
         <a
           href="#drill"
-          className="rounded-lg border border-blue-200 bg-blue-50 px-4 py-2 text-blue-700 hover:bg-blue-100"
+          className="rounded-md border border-accent-soft bg-accent-soft px-4 py-2 text-accent hover:bg-accent-soft"
         >
-          Practice questions from this bank →
+          Practice questions from this bank
         </a>
       </div>
     </section>

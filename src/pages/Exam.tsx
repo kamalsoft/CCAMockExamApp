@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { button, QuestionCard } from '../components/QuestionCard.tsx'
+import { button, QuestionCard, secondary } from '../components/QuestionCard.tsx'
 import { Results } from '../components/Results.tsx'
 import type { Responses } from '../lib/drill.ts'
 import { assembleExam, EXAM_ITEMS, EXAM_MINUTES, formatTime, remainingSeconds } from '../lib/exam.ts'
@@ -9,7 +9,6 @@ import type { Domain, Question } from '../lib/schema.ts'
 type Props = { domains: Domain[]; questions: Question[] }
 type Run = { questions: Question[]; startedAt: number; endsAt: number }
 
-const secondary = 'rounded border border-gray-400 px-4 py-2 font-medium hover:bg-gray-100 disabled:text-gray-400'
 
 export function Exam({ domains, questions, onComplete }: Props & { onComplete: (attempt: Attempt) => void }) {
   const preview = useMemo(() => assembleExam(questions, domains), [questions, domains])
@@ -45,11 +44,11 @@ export function Exam({ domains, questions, onComplete }: Props & { onComplete: (
         onRestart={() => setRun(null)}
       >
         <div className="mt-4 flex justify-between items-start">
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-muted">
             {finished === 'timeout' ? 'Time ran out, so the exam was submitted automatically. ' : ''}
             {unanswered} unanswered (counted as incorrect).
           </p>
-          <a href="#home" className="text-sm text-gray-600 hover:text-blue-700">← Home</a>
+          <a href="#track" className="text-sm text-muted hover:text-accent">Back to overview</a>
         </div>
       </Results>
     )
@@ -79,14 +78,14 @@ function Intro({ domains, preview, onStart }: {
     <section aria-labelledby="exam-heading">
       <div className="flex items-center justify-between">
         <h2 id="exam-heading" className="text-xl font-semibold">Mock exam</h2>
-        <a href="#home" className="text-sm text-gray-600 hover:text-blue-700">← Home</a>
+        <a href="#track" className="text-sm text-muted hover:text-accent">Back to overview</a>
       </div>
       <p className="mt-2">
-        {items} questions · {EXAM_MINUTES} minutes. The timer starts when you begin, and the exam is submitted
+        {items} questions, {EXAM_MINUTES} minutes. The timer starts when you begin, and the exam is submitted
         automatically when it reaches zero. Explanations appear only after you submit.
       </p>
       {preview.shortfall.length > 0 && (
-        <div role="note" className="mt-4 rounded border border-amber-400 bg-amber-50 p-4 text-sm">
+        <div role="note" className="mt-4 rounded border border-caution-line bg-caution-soft p-4 text-sm">
           <p className="font-medium">
             The question bank can't fill a full {EXAM_ITEMS}-question exam yet, so this exam has {items}.
           </p>
@@ -137,11 +136,11 @@ function Running({ run, domains, responses, flagged, onAnswer, onFlag, onFinish 
 
   return (
     <section ref={top} tabIndex={-1} className="focus:outline-none">
-      <div className="flex items-center justify-between text-sm text-gray-600">
+      <div className="flex items-center justify-between text-sm text-muted">
         <span>
-          Question {index + 1} of {run.questions.length} · {domains.find((d) => d.id === question.domain)?.name}
+          Question {index + 1} of {run.questions.length}: {domains.find((d) => d.id === question.domain)?.name}
         </span>
-        <span role="timer" aria-label="Time remaining" className="font-mono text-base font-semibold text-gray-900">
+        <span role="timer" aria-label="Time remaining" className="font-mono text-base font-semibold text-ink">
           {formatTime(remaining)}
         </span>
       </div>
@@ -187,8 +186,8 @@ function Running({ run, domains, responses, flagged, onAnswer, onFlag, onFinish 
                   aria-label={`Question ${i + 1}${answered ? ', answered' : ''}${isFlagged ? ', flagged' : ''}`}
                   aria-current={i === index ? 'step' : undefined}
                   onClick={() => setIndex(i)}
-                  className={`h-9 w-9 rounded border text-sm ${answered ? 'bg-blue-100' : 'bg-white'} ${
-                    i === index ? 'border-blue-700 ring-2 ring-blue-700' : 'border-gray-400'
+                  className={`h-9 w-9 rounded border text-sm ${answered ? 'bg-accent-soft' : 'bg-surface'} ${
+                    i === index ? 'border-accent ring-2 ring-accent' : 'border-line-strong'
                   }`}
                 >
                   {i + 1}
@@ -206,7 +205,7 @@ function Running({ run, domains, responses, flagged, onAnswer, onFlag, onFinish 
             Submit exam
           </button>
         ) : (
-          <div role="alertdialog" aria-labelledby="confirm-text" className="rounded border border-gray-400 p-4">
+          <div role="alertdialog" aria-labelledby="confirm-text" className="rounded border border-line-strong p-4">
             <p id="confirm-text">
               {unanswered > 0
                 ? `You have ${unanswered} unanswered ${unanswered === 1 ? 'question' : 'questions'}. Submit anyway?`

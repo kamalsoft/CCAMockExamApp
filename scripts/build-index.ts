@@ -15,7 +15,7 @@ const toHtml = (markdown: string) =>
 
 // Validates all content and returns only reviewed questions, so drafts never reach the app.
 // Walkthroughs and lab READMEs are rendered to HTML here, at build time, from repository files.
-export function buildIndex(contentDir = defaultContentDir): ContentIndex {
+export function buildIndex(contentDir: string): ContentIndex {
   const { domainsJson, bankJson, docs } = readContent(contentDir)
   const { errors } = checkContent(domainsJson, bankJson, docs)
   if (errors.length) throw new Error(`Content is invalid:\n${errors.join('\n')}`)
@@ -56,19 +56,21 @@ export function contentFiles(contentDir: string): string[] {
   ].filter((file) => existsSync(file))
 }
 
-const virtualId = 'virtual:content'
-const resolvedId = '\0' + virtualId
+// One virtual module per track: `import('virtual:content/<trackId>')`.
+const virtualPrefix = 'virtual:content/'
+const resolvedPrefix = '\0' + virtualPrefix
 
-// Serves the index as `import content from 'virtual:content'`.
-export function contentPlugin(contentDir = defaultContentDir): Plugin {
+// Serves each track's index. The app loads a track only when the learner selects it.
+export function contentPlugin(contentRoot = defaultContentDir): Plugin {
   return {
     name: 'cca-content',
-    resolveId: (id) => (id === virtualId ? resolvedId : undefined),
+    resolveId: (id) => (id.startsWith(virtualPrefix) ? '\0' + id : undefined),
     load(id) {
-      if (id !== resolvedId) return
+      if (!id.startsWith(resolvedPrefix)) return
+      const trackDir = join(contentRoot, id.slice(resolvedPrefix.length))
       // Watch each file (not the directories, which Vite would try to resolve as imports).
-      for (const file of contentFiles(contentDir)) this.addWatchFile(file)
-      return `export default ${JSON.stringify(buildIndex(contentDir))}`
+      for (const file of [...contentFiles(trackDir), join(contentRoot, 'tracks.json')]) this.addWatchFile(file)
+      return `export default ${JSON.stringify(buildIndex(trackDir))}`
     },
   }
 }

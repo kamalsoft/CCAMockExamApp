@@ -1,5 +1,39 @@
 # Changelog
 
+## Visual redesign (2026-12-01)
+
+- New design tokens in `src/index.css`: paper, ink, spruce accent, and pass, fail and caution colours. Newsreader is the serif for headings and the score and timer numbers. IBM Plex Sans is the interface and body text. Both are self-hosted through `@fontsource-variable` packages.
+- Desktop: a section sidebar on the left, with the active section marked by a thin accent rule. Phones get a horizontal section strip, with no page-wide scroll.
+- The path chooser and the track overview are ledgers: rules between rows, not cards. Shadows and gradients are removed.
+- Back links read "Back to overview" and point at the track overview (`#track`). They used to point at `#home`, which is now the path chooser.
+- Meta lines use plain sentences instead of dot separators. Buttons and the shared secondary style come from one place in `QuestionCard.tsx`.
+- Wording and routes are unchanged, apart from the Back links and the separators above.
+
+## Developer, Forward Deployed Engineer and Sales: mock content (2026-12-01)
+
+- The same placeholder structure as Claude Associate, in `content/developer/`, `content/forward-deployed-engineer/` and `content/sales/`. Nothing in these folders comes from the official exam guides.
+- All four paths are live and marked `"mock": true`. Each shows the "Mock content" note on every page. "Content coming soon" no longer appears on the home page.
+- Each path's mock questions are marked reviewed only so they can display, with `reviewed_by` set to "MOCK placeholder (not reviewed)". Replace them with researched, reviewed content before any learner relies on them.
+
+## Claude Associate: mock content (2026-11-30)
+
+- `content/associate/` holds placeholder content for every section: three domains, 12 placeholder questions, a walkthrough and a lab per domain. Nothing in it comes from the official Claude Associate exam guide.
+- The path is live and marked `"mock": true` in `content/tracks.json`. Every page of the track shows a "Mock content" note.
+- The mock questions are marked reviewed only so they can display. Their `reviewed_by` says "MOCK placeholder (not reviewed)". Replace them with researched, reviewed content before any learner relies on them.
+- Mock labs (ids starting `mock-`) use placeholder check output, so the Architect lab outputs are not reused.
+- The mock exam shows a shortfall, because 12 questions cannot fill 60 items.
+
+## Milestones 13 and 14: role tracks and a common home page (2026-11-30)
+
+- Architect content moved to `content/architect/` (blueprint, domains, bank, drafts, walkthroughs, labs). The text is unchanged. `content/schedule.json` and `content/refresh-status.json` stay at the content root.
+- `content/tracks.json` lists the five paths: Claude Associate, Claude Developer, Claude Certified Architect, Claude Forward Deployed Engineer and Claude Sales. Only Claude Certified Architect is live. The others show "Content coming soon" until their content is added.
+- Each live track is built into its own module (`virtual:content/<track>`) and loads only when the learner selects it.
+- Progress is stored per track. The Architect track keeps its original storage key (`cca-progress-v1`), so existing progress needs no migration.
+- Sign-in is a local profile: create a profile or sign in to one already on this device. It gates every page. There is no password and no server, so a profile is a label on this device, not a login. Progress is still per path in the browser, not per profile.
+- The common home page (`#home`) shows the signed-in name and the five paths. The chosen path's overview is at `#track`. "Change path" and "Sign out" are on every track page.
+- Validation checks `content/tracks.json`: a live track must have a `domains.json`, and track ids must be unique. `npm run validate` now checks every live track.
+- Unit tests cover the account store, track validation, the track route, and per-track progress keys. End-to-end tests cover sign-in, sign-out, the chooser and the coming-soon state.
+
 ## Milestones 11 and 12: close-out and landing page (2026-11-10)
 
 - Home: a name gate, then seven navigation cards. The name is kept in sessionStorage (`cca-user-v1`) and Log out clears it.

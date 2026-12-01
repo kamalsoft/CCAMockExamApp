@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { checkContent } from '../../scripts/validate-content.ts'
+import { checkContent, checkTracks } from '../../scripts/validate-content.ts'
 
 const domain = (id: string, weight: number | 'TODO') => ({
   id,
@@ -115,5 +115,28 @@ describe('checkContent', () => {
     expect(checkContent(domains, bank([question({ hint: 42 })])).errors).toEqual([
       'bank/questions.json[0].hint: Invalid input: expected string, received number',
     ])
+  })
+})
+
+describe('checkTracks', () => {
+  const tracks = (statuses: Record<string, 'live' | 'coming-soon'>) => ({
+    tracks: Object.entries(statuses).map(([id, status]) => ({ id, name: id, summary: 'summary', status })),
+  })
+
+  it('accepts live tracks that have content and coming-soon tracks that do not', () => {
+    const report = checkTracks(tracks({ architect: 'live', developer: 'coming-soon' }), (id) => id === 'architect')
+    expect(report).toEqual({ errors: [], warnings: [] })
+  })
+
+  it('rejects a live track with no content folder', () => {
+    const report = checkTracks(tracks({ developer: 'live' }), () => false)
+    expect(report.errors).toEqual(['tracks.json: developer is live but has no content/developer/domains.json'])
+  })
+
+  it('rejects duplicate track ids and unknown statuses', () => {
+    const duplicate = checkTracks({ tracks: [{ id: 'sales', name: 'S', summary: 's', status: 'live' }, { id: 'sales', name: 'S', summary: 's', status: 'live' }] }, () => true)
+    expect(duplicate.errors).toEqual(['tracks.json.tracks: track ids must be unique'])
+    const unknown = checkTracks({ tracks: [{ id: 'sales', name: 'S', summary: 's', status: 'beta' }] }, () => true)
+    expect(unknown.errors.length).toBe(1)
   })
 })

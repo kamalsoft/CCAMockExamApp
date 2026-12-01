@@ -36,7 +36,7 @@ const question = (id: string, domain: string, concepts: string[]): Question => (
 
 describe('localStorageRepository', () => {
   it('round-trips progress', () => {
-    const repo = localStorageRepository(memoryStorage())
+    const repo = localStorageRepository('architect', memoryStorage())
     const progress: Progress = { ...emptyProgress(), labsCompleted: { d1: true } }
     repo.save(progress)
     expect(repo.load()).toEqual(progress)
@@ -44,13 +44,13 @@ describe('localStorageRepository', () => {
 
   it('starts fresh when stored data is missing, corrupt, or the wrong shape', () => {
     for (const stored of [undefined, '{not json', '{"attempts": "nope"}']) {
-      expect(localStorageRepository(memoryStorage(stored)).load()).toEqual(emptyProgress())
+      expect(localStorageRepository('architect', memoryStorage(stored)).load()).toEqual(emptyProgress())
     }
   })
 
   it('does not throw when storage refuses to save', () => {
     const full = { getItem: () => null, setItem: () => { throw new Error('QuotaExceededError') } }
-    expect(() => localStorageRepository(full).save(emptyProgress())).not.toThrow()
+    expect(() => localStorageRepository('architect', full).save(emptyProgress())).not.toThrow()
   })
 })
 
@@ -113,13 +113,25 @@ describe('readiness', () => {
 describe('paused drill storage', () => {
   it('loads progress saved before pause existed, with no paused drill', () => {
     const saved = JSON.stringify({ attempts: [], labsCompleted: {}, walkthroughsSeen: {} })
-    expect(localStorageRepository(memoryStorage(saved)).load().drill).toBeNull()
+    expect(localStorageRepository('architect', memoryStorage(saved)).load().drill).toBeNull()
   })
 
   it('keeps a paused drill across a reload', () => {
     const storage = memoryStorage()
     const drill = { questionIds: ['d1-001', 'd1-002'], responses: { 'd1-001': ['A'] }, startedAt: 1, explainImmediately: false }
-    localStorageRepository(storage).save({ ...emptyProgress(), drill })
-    expect(localStorageRepository(storage).load().drill).toEqual(drill)
+    localStorageRepository('architect', storage).save({ ...emptyProgress(), drill })
+    expect(localStorageRepository('architect', storage).load().drill).toEqual(drill)
+  })
+})
+
+describe('progress is kept per track', () => {
+  it('the Architect track keeps its original key, and each other track has its own', () => {
+    const data = new Map<string, string>()
+    const storage = { getItem: (k: string) => data.get(k) ?? null, setItem: (k: string, v: string) => void data.set(k, v) }
+    localStorageRepository('architect', storage).save({ ...emptyProgress(), labsCompleted: { d1: true } })
+    localStorageRepository('developer', storage).save(emptyProgress())
+    expect([...data.keys()].sort()).toEqual(['cca-progress-developer-v1', 'cca-progress-v1'])
+    expect(localStorageRepository('developer', storage).load().labsCompleted).toEqual({})
+    expect(localStorageRepository('architect', storage).load().labsCompleted).toEqual({ d1: true })
   })
 })

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "d1",
+    "name": "Mock domain 1 (placeholder)",
+    "weight": 40,
+    "description": "Placeholder domain for testing the layout. Replace it with domain 1 from the Claude Developer exam guide.",
+    "walkthroughId": "mock-1",
+    "labId": "mock-lab-1"
+  },
+  {
+    "id": "d2",
+    "name": "Mock domain 2 (placeholder)",
+    "weight": 30,
+    "description": "Placeholder domain for testing the layout. Replace it with domain 2 from the Claude Developer exam guide.",
+    "walkthroughId": "mock-2",
+    "labId": "mock-lab-2"
+  },
+  {
+    "id": "d3",
+    "name": "Mock domain 3 (placeholder)",
+    "weight": 30,
+    "description": "Placeholder domain for testing the layout. Replace it with domain 3 from the Claude Developer exam guide.",
+    "walkthroughId": "mock-3",
+    "labId": "mock-lab-3"
+  }
+]

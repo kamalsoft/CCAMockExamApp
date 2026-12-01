@@ -1,4 +1,8 @@
 import type { Page } from '@playwright/test'
 
-// Home shows its navigation only after a name is entered. Tests that start there save one first.
-export const withName = (page: Page) => page.addInitScript(() => sessionStorage.setItem('cca-user-v1', 'Tester'))
+// Signs the learner in on this device and selects the Architect path, so tests start on its overview.
+export const signedIn = (page: Page) =>
+  page.addInitScript(() => {
+    localStorage.setItem('cca-profile-v1', 'Tester')
+    localStorage.setItem('cca-track-v1', 'architect')
+  })
