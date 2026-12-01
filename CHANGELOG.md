@@ -1,5 +1,29 @@
 # Changelog
 
+## Polish round (2026-12-01)
+
+- Accessibility: every main screen passes the automated WCAG 2.x A and AA checks in light, dark and high-contrast themes. The dark accent colours and the button text were changed to pass 4.5:1. Checklist checkboxes in walkthroughs and labs have labels.
+- Keyboard: digits 1 to 5 choose an answer in the drill and the exam. Enter submits, and then continues in the drill.
+- Command palette: Ctrl+K or Cmd+K opens a search of sections, domains and Overview.
+- Feedback: a short confirmation after changing the layout or appearance, and after resetting progress.
+- Empty states: the drill says why no question matches and offers the way out.
+- Loading: a skeleton replaces the "Loading" text.
+- Progress: a bar per domain, with the 65% target drawn as a line.
+- Exam timer: a larger serif timer that turns red in the last five minutes, with one announcement at five minutes.
+- Motion: one entrance on the track overview, and toasts. Reduced motion turns it off.
+- Print: navigation and buttons are hidden when printing.
+- Installable app: a web app manifest, a new icon, and an offline cache for the built app. The cache is registered only in production.
+- Tests: accessibility checks for each screen and theme, screenshot comparisons for five screens, and behaviour tests for the new features. The screenshot baselines were made on macOS. Regenerate them on the CI platform before relying on them there.
+- Not done: the real content for the other paths (waiting on research); the countdown warning is not unit tested.
+
+## Colour themes (2026-12-01)
+
+- Settings has an Appearance section with three choices: Mode (Light, System default, Dark, AMOLED black, Sepia, High contrast), Accent colour (Spruce, Ocean blue, Emerald green, Sunset coral, Royal purple, Slate) and Correct and incorrect colours (Standard, or Colour-blind safe, which uses blue and orange).
+- The choices apply at once and are kept on this device. Light stays the default, so the app looks as it did before.
+- Colours are set on the page root by `src/lib/theme.ts`, which overrides the design tokens in `src/index.css`. The theme is applied before the first screen renders, and System default follows the device.
+- Not added: Midnight Blue, Nordic Frost and Forest mood palettes; Dynamic Color from the wallpaper (not available in a browser); and preview thumbnails (the page changes live instead).
+- Not yet checked against WCAG: the contrast of the dark accents with white button text, and the High contrast mode against AAA.
+
 ## Content load fix for open tabs (2026-12-01)
 
 - A tab open before a new deploy asked for a track file the server had removed. Every section then showed "The Claude Certified Architect content could not be loaded."

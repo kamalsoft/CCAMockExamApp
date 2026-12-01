@@ -38,3 +38,14 @@ test('choosing a layout in Settings applies it to every section and is kept afte
   await page.goto('/#exam')
   await expect(page.getByRole('heading', { name: 'Mock exam', exact: true })).toBeVisible()
 })
+
+test('choosing a colour mode in Settings changes the page at once and is kept after reload', async ({ page }) => {
+  await signedIn(page)
+  await page.goto('/#settings')
+  await page.getByRole('combobox', { name: 'Mode', exact: true }).selectOption('dark')
+  expect(await page.evaluate('getComputedStyle(document.body).backgroundColor')).toBe('rgb(18, 18, 18)')
+  await page.reload()
+  expect(await page.evaluate('getComputedStyle(document.body).backgroundColor')).toBe('rgb(18, 18, 18)')
+  await page.getByRole('combobox', { name: 'Mode', exact: true }).selectOption('light')
+  expect(await page.evaluate('getComputedStyle(document.body).backgroundColor')).toBe('rgb(244, 246, 245)')
+})

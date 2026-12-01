@@ -10,8 +10,12 @@ import { checkContent, defaultContentDir, readContent } from './validate-content
 export type { ContentIndex }
 
 // Headings move down one level: the app's <h1> and page <h2> sit above the Markdown's own headings.
+// Checklist items get a wrapping label, so each checkbox has an accessible name.
+const labelChecklist = (html: string) =>
+  html.replace(/<li><input disabled="" type="checkbox">([\s\S]*?)<\/li>/g, (_, text) => `<li><label><input disabled="" type="checkbox">${text}</label></li>`)
+
 const toHtml = (markdown: string) =>
-  marked.parse(markdown, { async: false }).replace(/<(\/?)h([1-5])\b/g, (_, slash, n) => `<${slash}h${Number(n) + 1}`)
+  labelChecklist(marked.parse(markdown, { async: false }).replace(/<(\/?)h([1-5])\b/g, (_, slash, n) => `<${slash}h${Number(n) + 1}`))
 
 // Validates all content and returns only reviewed questions, so drafts never reach the app.
 // Walkthroughs and lab READMEs are rendered to HTML here, at build time, from repository files.

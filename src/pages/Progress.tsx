@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { button } from '../components/QuestionCard.tsx'
+import { useToast } from '../components/useToast.ts'
 import { conceptAnchor, useContent } from '../content.ts'
 import { conceptAccuracy, type Progress as ProgressData } from '../lib/progress.ts'
 import { DOMAIN_TARGET, examScore, PASS_MARK, readiness } from '../lib/readiness.ts'
@@ -91,6 +92,39 @@ export function Progress({ progress, domains, questions, bank, onReset }: {
         </p>
       </section>
 
+      <section aria-labelledby="by-domain-heading">
+        <h2 id="by-domain-heading" className="text-xl font-semibold">By domain</h2>
+        <ul className="mt-3 space-y-4">
+          {domains.map((d) => {
+            const totals = progress.attempts.reduce(
+              (sum, a) => {
+                const s = a.score_by_domain[d.id]
+                return s ? { correct: sum.correct + s.correct, total: sum.total + s.total } : sum
+              },
+              { correct: 0, total: 0 },
+            )
+            const share = totals.total ? totals.correct / totals.total : null
+            return (
+              <li key={d.id}>
+                <div className="flex justify-between text-sm">
+                  <span className="font-medium">{d.name}</span>
+                  <span className="text-muted">{share === null ? 'No answers yet' : `${pct(share)} correct`}</span>
+                </div>
+                <div
+                  className="relative mt-1 h-2 rounded-full bg-rule"
+                  role="img"
+                  aria-label={share === null ? `${d.name}: no answers yet` : `${d.name}: ${pct(share)} correct, target ${pct(DOMAIN_TARGET)}`}
+                >
+                  {share !== null && <div className="h-2 rounded-full bg-accent" style={{ width: pct(share) }} />}
+                  <div className="absolute -top-1 h-4 w-0.5 bg-ink" style={{ left: pct(DOMAIN_TARGET) }} />
+                </div>
+              </li>
+            )
+          })}
+        </ul>
+        <p className="mt-3 text-sm text-muted">The line marks the target of {pct(DOMAIN_TARGET)}.</p>
+      </section>
+
       <section aria-labelledby="concepts-heading">
         <h2 id="concepts-heading" className="text-xl font-semibold">Concepts to revisit</h2>
         {weakest.length === 0 ? (
@@ -116,6 +150,7 @@ export function Progress({ progress, domains, questions, bank, onReset }: {
 }
 
 function ResetProgress({ onReset }: { onReset: () => void }) {
+  const toast = useToast()
   const [confirming, setConfirming] = useState(false)
   if (!confirming) {
     return (
@@ -128,7 +163,7 @@ function ResetProgress({ onReset }: { onReset: () => void }) {
     <div role="alertdialog" aria-labelledby="reset-text" className="rounded border border-fail p-4">
       <p id="reset-text">This deletes every recorded drill, exam, lab check, and walkthrough visit on this device. It can't be undone.</p>
       <div className="mt-3 flex gap-2">
-        <button type="button" className={button} onClick={() => { onReset(); setConfirming(false) }}>
+        <button type="button" className={button} onClick={() => { onReset(); setConfirming(false); toast.show('Progress reset') }}>
           Delete my progress
         </button>
         <button type="button" className="rounded border border-line-strong px-4 py-2" onClick={() => setConfirming(false)}>

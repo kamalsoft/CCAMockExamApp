@@ -54,7 +54,6 @@ const Heading = ({ title, banner, children }: { title: string; banner: ReactNode
 // The section list in a sheet that opens from the bottom of the screen. It closes on Escape and after a choice.
 function SectionSheet({ pages, activeId }: { pages: NavItem[]; activeId: string | null }) {
   const [open, setOpen] = useState(false)
-  useEffect(() => setOpen(false), [activeId])
   useEffect(() => {
     if (!open) return
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
@@ -137,7 +136,7 @@ export function LayoutFrame({ id, ...p }: FrameProps & { id: LayoutId }) {
           <Heading title={p.title} banner={p.banner}>
             <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
               <Account {...p} />
-              {p.pages && <SectionSheet pages={p.pages} activeId={p.activeId} />}
+              {p.pages && <SectionSheet key={p.activeId ?? 'none'} pages={p.pages} activeId={p.activeId} />}
             </div>
           </Heading>
           <div className="mt-6">{p.children}</div>
