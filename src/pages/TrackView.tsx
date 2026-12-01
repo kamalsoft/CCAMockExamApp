@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { loadContent, ContentContext } from '../content.ts'
+import { loadContent, ContentContext, clearReloadFlag, reloadForNewBuild } from '../content.ts'
+import { isStaleBuildError } from '../lib/stale-build.ts'
 import { Bank } from './Bank.tsx'
 import { Drill } from './Drill.tsx'
 import { Exam } from './Exam.tsx'
@@ -12,6 +13,9 @@ import { emptyProgress, localStorageRepository, recordAttempt, type Attempt, typ
 import type { Route } from '../lib/route.ts'
 import type { ContentIndex } from '../lib/content-index.ts'
 import type { Track } from '../lib/schema.ts'
+import { LayoutFrame } from '../layouts/Layouts.tsx'
+import { ReadinessPanel } from './ReadinessPanel.tsx'
+import { layoutStore, type LayoutId } from '../lib/layout.ts'
 
 const pages = [
   { id: 'drill', label: 'Domain drill' },
@@ -32,15 +36,22 @@ export function TrackView({ track, route, name, onChangeTrack, onSignOut }: {
   onSignOut: () => void
 }) {
   const [content, setContent] = useState<ContentIndex | null>(null)
+  const [layoutId, setLayoutId] = useState<LayoutId>(() => layoutStore().get())
+  const chooseLayout = (id: LayoutId) => {
+    layoutStore().set(id)
+    setLayoutId(id)
+  }
   const [loadError, setLoadError] = useState(false)
   useEffect(() => {
     let current = true
     loadContent(track.id).then(
       (loaded) => {
+        clearReloadFlag()
         if (current) setContent(loaded)
       },
       (error: unknown) => {
         console.error(`Could not load ${track.id} content`, error)
+        if (isStaleBuildError(error) && reloadForNewBuild()) return
         if (current) setLoadError(true)
       },
     )
@@ -87,33 +98,6 @@ export function TrackView({ track, route, name, onChangeTrack, onSignOut }: {
       Mock content: placeholder questions and walkthroughs for testing the layout. They are not from the official exam guide.
     </p>
   ) : null
-
-  const sidebar = (
-    <aside className="border-rule px-4 py-5 sm:px-6 lg:w-64 lg:shrink-0 lg:border-r lg:py-10">
-      <p className="font-serif text-lg font-medium leading-tight">Claude Partner Academy Practice</p>
-      <p className="mt-1 text-sm text-muted">Signed in as {name}</p>
-      <p className="mt-2 flex gap-4 text-sm">
-        <button type="button" onClick={onChangeTrack} className="text-accent underline underline-offset-4 hover:text-accent-strong">Change path</button>
-        <button type="button" onClick={onSignOut} className="text-muted underline underline-offset-4 hover:text-fail">Sign out</button>
-      </p>
-      {route.page !== 'track' && (
-        <nav aria-label="Modes" className="-mx-1 mt-6 flex gap-1 overflow-x-auto lg:mx-0 lg:flex-col lg:overflow-visible">
-          {pages.map((p) => (
-            <a
-              key={p.id}
-              href={`#${p.id}`}
-              aria-current={route.page === p.id ? 'page' : undefined}
-              className={`whitespace-nowrap border-b-2 px-3 py-2 text-sm lg:border-b-0 lg:border-l-2 ${
-                route.page === p.id ? 'border-accent font-medium text-ink' : 'border-transparent text-muted hover:text-ink'
-              }`}
-            >
-              {p.label}
-            </a>
-          ))}
-        </nav>
-      )}
-    </aside>
-  )
 
   const body = (
     <>
@@ -164,20 +148,29 @@ export function TrackView({ track, route, name, onChangeTrack, onSignOut }: {
       {route.page === 'bank' && (
         <Bank domains={content.domains} questions={content.questions} bank={content.bank} />
       )}
-      {route.page === 'settings' && <SettingsPage bank={content.bank} />}
+      {route.page === 'settings' && (
+        <SettingsPage bank={content.bank} layoutId={layoutId} onLayoutChange={chooseLayout} />
+      )}
     </>
   )
 
+  const navItems = route.page === 'track' ? null : pages.map((p) => ({ id: p.id, label: p.label }))
+
   return (
     <ContentContext.Provider value={content}>
-      <div className="lg:flex lg:min-h-screen">
-        {sidebar}
-        <main className="min-w-0 flex-1 px-4 py-8 sm:px-8 lg:max-w-3xl lg:py-12">
-          <h1 className="font-serif text-3xl font-medium">{track.name} Mock Exam</h1>
-          <div className="mt-6">{mockBanner}</div>
-          {body}
-        </main>
-      </div>
+      <LayoutFrame
+        id={layoutId}
+        title={`${track.name} Mock Exam`}
+        name={name}
+        activeId={route.page === 'track' ? null : route.page}
+        pages={navItems}
+        banner={mockBanner}
+        panel={<ReadinessPanel progress={progress} domains={content.domains} />}
+        onChangeTrack={onChangeTrack}
+        onSignOut={onSignOut}
+      >
+        {body}
+      </LayoutFrame>
     </ContentContext.Provider>
   )
 }
