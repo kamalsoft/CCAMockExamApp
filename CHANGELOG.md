@@ -1,5 +1,11 @@
 # Changelog
 
+## Rebrand to Certrun (2026-12-01)
+
+- The app is named Certrun. The name appears in the page title, the sign-in and track headings, the sidebar, and the installable app's name. The package name is `certrun`.
+- New logo: a rising path ending in a dot, on the spruce accent. It replaces the placeholder icon for the favicon and the home-screen icons.
+- Unchanged: the official exam names (for example Claude Certified Architect) and the content. The repository name and URL are unchanged.
+
 ## Polish round (2026-12-01)
 
 - Accessibility: every main screen passes the automated WCAG 2.x A and AA checks in light, dark and high-contrast themes. The dark accent colours and the button text were changed to pass 4.5:1. Checklist checkboxes in walkthroughs and labs have labels.
