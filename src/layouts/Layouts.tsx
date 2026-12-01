@@ -106,7 +106,7 @@ export function LayoutFrame({ id, ...p }: FrameProps & { id: LayoutId }) {
           <aside
             className={`border-rule px-4 py-5 sm:px-6 lg:w-72 lg:shrink-0 lg:border-r lg:py-10 ${p.activeId ? 'hidden lg:block' : ''}`}
           >
-            <p className="font-serif text-lg font-medium leading-tight">Claude Partner Academy Practice</p>
+            <p className="font-serif text-lg font-medium leading-tight">Certrun</p>
             <div className="mt-2"><Account {...p} /></div>
             {p.pages && (
               <nav aria-label="Modes" className="mt-6 flex flex-col">
@@ -147,7 +147,7 @@ export function LayoutFrame({ id, ...p }: FrameProps & { id: LayoutId }) {
       return (
         <div className="lg:flex lg:min-h-screen">
           <aside className="border-rule px-4 py-5 sm:px-6 lg:w-64 lg:shrink-0 lg:border-r lg:py-10">
-            <p className="font-serif text-lg font-medium leading-tight">Claude Partner Academy Practice</p>
+            <p className="font-serif text-lg font-medium leading-tight">Certrun</p>
             <div className="mt-2"><Account {...p} /></div>
             {p.pages && (
               <nav aria-label="Modes" className="-mx-1 mt-6 flex gap-1 overflow-x-auto lg:mx-0 lg:flex-col lg:overflow-visible">
@@ -181,7 +181,7 @@ export function LayoutFrame({ id, ...p }: FrameProps & { id: LayoutId }) {
             <div className="mt-6">{p.children}</div>
           </main>
           <aside className="border-rule px-4 py-5 sm:px-6 lg:w-72 lg:shrink-0 lg:border-l lg:py-10">
-            <p className="font-serif text-lg font-medium leading-tight">Claude Partner Academy Practice</p>
+            <p className="font-serif text-lg font-medium leading-tight">Certrun</p>
             <div className="mt-2"><Account {...p} /></div>
             <div className="mt-6">{p.panel}</div>
             {p.pages && (

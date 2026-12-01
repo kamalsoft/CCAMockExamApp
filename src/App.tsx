@@ -35,7 +35,7 @@ function App() {
   if (!name) {
     return (
       <main className="mx-auto max-w-md px-4 py-16 sm:px-6">
-        <h1 className="font-serif text-3xl font-medium">Claude Partner Academy Practice</h1>
+        <h1 className="font-serif text-3xl font-medium">Certrun</h1>
         <div className="mt-8">
           <SignIn account={account} onSignedIn={setName} />
         </div>
@@ -48,7 +48,7 @@ function App() {
   if (route.page === 'home' || !track || !hasContent(track.id)) {
     return (
       <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-        <h1 className="font-serif text-3xl font-medium">Claude Partner Academy Practice</h1>
+        <h1 className="font-serif text-3xl font-medium">Certrun</h1>
         <div className="mt-8">
           <Start name={name} tracks={tracks} onSelect={selectTrack} onSignOut={signOut} />
         </div>
