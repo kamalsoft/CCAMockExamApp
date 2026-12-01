@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { isAnswerTarget } from '../lib/keys.ts'
 import { Explanation } from '../components/Explanation.tsx'
 import { button, QuestionCard, secondary } from '../components/QuestionCard.tsx'
 import { Results } from '../components/Results.tsx'
@@ -185,6 +186,20 @@ function Setup({ domains, questions, settings, onChange, saved, notice, onResume
       <p className="mt-4 text-muted" aria-live="polite">
         {matching} {matching === 1 ? 'question matches' : 'questions match'}
       </p>
+      {matching === 0 && (
+        <p className="mt-2 text-sm text-ink-soft">
+          No question matches these settings. Choose at least one domain
+          {settings.difficulty !== 'any' ? ', or set Difficulty to Any' : ''}.
+          {settings.difficulty !== 'any' && (
+            <>
+              {' '}
+              <button type="button" className="text-accent underline underline-offset-4" onClick={() => onChange({ ...settings, difficulty: 'any' })}>
+                Set difficulty to Any
+              </button>
+            </>
+          )}
+        </p>
+      )}
       <button type="button" className={`${button} mt-2`} disabled={matching === 0} onClick={onStart}>
         Start drill
       </button>
@@ -205,6 +220,24 @@ function QuestionView({ question, position, domainName, explainImmediately, onAn
   const [submitted, setSubmitted] = useState(false)
   const [hintShown, setHintShown] = useState(false)
   const submit = () => (explainImmediately ? setSubmitted(true) : onAnswer(selected))
+  // Enter submits the answer, and continues to the next question once the explanation is shown.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Enter' || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return
+      if (!isAnswerTarget(e.target) || (e.target instanceof HTMLElement && e.target.tagName === 'BUTTON')) return
+      if (!submitted && selected.length > 0) {
+        e.preventDefault()
+        submit()
+      } else if (submitted) {
+        e.preventDefault()
+        onAnswer(selected)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+    // submit is rebuilt each render, so this listener follows the latest answer and question.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [submitted, selected, onAnswer, explainImmediately])
   // Each new question is a new element, so move focus to it rather than dropping it to the page.
   const top = useRef<HTMLElement>(null)
   useEffect(() => {

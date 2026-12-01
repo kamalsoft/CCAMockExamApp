@@ -15,6 +15,7 @@ import type { ContentIndex } from '../lib/content-index.ts'
 import type { Track } from '../lib/schema.ts'
 import { LayoutFrame } from '../layouts/Layouts.tsx'
 import { ReadinessPanel } from './ReadinessPanel.tsx'
+import { CommandPalette, type PaletteItem } from '../components/CommandPalette.tsx'
 import { layoutStore, type LayoutId } from '../lib/layout.ts'
 
 const pages = [
@@ -87,8 +88,15 @@ export function TrackView({ track, route, name, onChangeTrack, onSignOut }: {
   }
   if (!content) {
     return (
-      <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-        <p className="text-muted">Loading {track.name}…</p>
+      <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6" aria-busy="true">
+        <p className="sr-only" role="status">Loading {track.name}</p>
+        <div className="space-y-4" aria-hidden="true">
+          <div className="h-9 w-2/3 animate-pulse rounded bg-rule" />
+          <div className="h-4 w-full animate-pulse rounded bg-rule" />
+          <div className="h-4 w-5/6 animate-pulse rounded bg-rule" />
+          <div className="mt-8 h-14 w-full animate-pulse rounded bg-rule" />
+          <div className="h-14 w-full animate-pulse rounded bg-rule" />
+        </div>
       </main>
     )
   }
@@ -155,9 +163,15 @@ export function TrackView({ track, route, name, onChangeTrack, onSignOut }: {
   )
 
   const navItems = route.page === 'track' ? null : pages.map((p) => ({ id: p.id, label: p.label }))
+  const paletteItems: PaletteItem[] = [
+    { label: 'Overview', href: 'track', group: 'Go to' },
+    ...pages.map((p) => ({ label: p.label, href: p.id, group: 'Section' })),
+    ...content.domains.map((d) => ({ label: `${d.id}: ${d.name}`, href: `drill?domain=${d.id}`, group: 'Domain' })),
+  ]
 
   return (
     <ContentContext.Provider value={content}>
+      <CommandPalette items={paletteItems} />
       <LayoutFrame
         id={layoutId}
         title={`${track.name} Mock Exam`}

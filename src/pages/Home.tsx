@@ -17,7 +17,7 @@ export function TrackHome({ domains, bank, questionCount }: {
   questionCount: number
 }) {
   return (
-    <div className="space-y-12">
+    <div className="enter space-y-12">
       <section aria-labelledby="modes-heading">
         <h2 id="modes-heading" className="font-serif text-2xl font-medium">Get started with a mode</h2>
         <ul className="mt-4 border-t border-rule">

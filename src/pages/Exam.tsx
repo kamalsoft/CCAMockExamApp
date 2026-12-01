@@ -140,10 +140,13 @@ function Running({ run, domains, responses, flagged, onAnswer, onFlag, onFinish 
         <span>
           Question {index + 1} of {run.questions.length}: {domains.find((d) => d.id === question.domain)?.name}
         </span>
-        <span role="timer" aria-label="Time remaining" className="font-mono text-base font-semibold text-ink">
+        <span role="timer" aria-label="Time remaining" className={`font-serif text-3xl tabular-nums ${remaining <= 300 ? 'text-fail' : 'text-ink'}`}>
           {formatTime(remaining)}
         </span>
       </div>
+      {remaining <= 300 && remaining > 0 && (
+        <p role="status" className="mt-2 text-sm font-medium text-fail">Five minutes left.</p>
+      )}
 
       <QuestionCard
         key={question.id}
