@@ -12,6 +12,29 @@ const loaders: Record<string, () => Promise<{ default: ContentIndex }>> = {
 
 export const hasContent = (trackId: string) => trackId in loaders
 
+// A reload picks up the new build. The flag stops a broken build from reloading forever.
+const RELOAD_KEY = 'cca-reloaded-for-build'
+
+// Reloads once per visit, so a build that is still broken cannot reload forever. Returns false when it did not reload.
+export function reloadForNewBuild(): boolean {
+  try {
+    if (sessionStorage.getItem(RELOAD_KEY)) return false
+    sessionStorage.setItem(RELOAD_KEY, '1')
+  } catch {
+    return false
+  }
+  window.location.reload()
+  return true
+}
+
+export function clearReloadFlag() {
+  try {
+    sessionStorage.removeItem(RELOAD_KEY)
+  } catch {
+    // Nothing stored, nothing to clear.
+  }
+}
+
 export function loadContent(trackId: string): Promise<ContentIndex> {
   const load = loaders[trackId]
   if (!load) return Promise.reject(new Error(`No content for track ${trackId}`))

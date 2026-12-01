@@ -1,5 +1,26 @@
 # Changelog
 
+## Content load fix for open tabs (2026-12-01)
+
+- A tab open before a new deploy asked for a track file the server had removed. Every section then showed "The Claude Certified Architect content could not be loaded."
+- The app now reloads the page once when that happens, so the new build loads. A flag stops a broken build from reloading forever. If the load still fails, the message stays.
+- Tests: unit tests for the check that recognises the failed import in Chrome, Firefox and Safari.
+
+## Layout categories and new layouts (2026-12-01)
+
+- The Settings layout list is grouped into three categories: Structural and adaptive, Navigation shell, and Feed and cards. It is a select box with one group per category.
+- New layouts: List and detail (a list beside the content on a laptop, and separate screens on a phone) and Bottom sheet menu (sections open from a Sections button in a sheet).
+- The right sidebar is now the Support pane. It shows your readiness beside the content, with the same conditions as the Progress page.
+- The tiles layout is now the Feed or card grid.
+- Not added, because they have no counterpart in this app: cart and checkout, chat and inbox, social feed, booking, and permission prompts. Walkthrough carousels and a drill-setup wizard are page changes, not layouts, and are not done yet.
+
+## Layouts (2026-12-01)
+
+- Ten layouts frame every section: Sidebar, Right sidebar, Left rail, Top tabs, Centered tabs, Sticky bar, Bottom bar, Tiles, Section menu and Stacked list. They are defined in `src/layouts/Layouts.tsx`, and the list with its descriptions is in `src/lib/layout.ts`.
+- Settings has a Layout section at the top. The choice is kept on this device (`cca-layout-v1`) and applies to every path. Sidebar is the default.
+- The layout receives the same parts in each case: the title, the sign-in line, the section list, the mock banner and the section content.
+- Tests: unit tests for the layout list and store, and end-to-end tests that load the drill in every layout at phone width and check that choosing a layout in Settings is kept after a reload.
+
 ## Visual redesign (2026-12-01)
 
 - New design tokens in `src/index.css`: paper, ink, spruce accent, and pass, fail and caution colours. Newsreader is the serif for headings and the score and timer numbers. IBM Plex Sans is the interface and body text. Both are self-hosted through `@fontsource-variable` packages.
