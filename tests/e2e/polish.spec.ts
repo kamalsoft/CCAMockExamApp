@@ -67,3 +67,14 @@ test('progress shows a bar for each domain, with the target marked', async ({ pa
   await expect(page.getByRole('img', { name: /Agentic Architecture & Orchestration: no answers yet/ })).toBeVisible()
   await expect(page.getByText('The line marks the target of 65%.')).toBeVisible()
 })
+
+test('Help explains how to use the app, answers common questions, and lists the required documents', async ({ page }) => {
+  await signedIn(page)
+  await page.goto('/#drill')
+  await page.getByRole('link', { name: 'Help' }).click()
+  await expect(page.getByRole('heading', { name: 'How to use Certrun' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Frequently asked questions' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Required documents and sources' })).toBeVisible()
+  await page.getByText('Is my progress saved? Can I use another device?').click()
+  await expect(page.getByText('Progress is saved in this browser, on this device only.')).toBeVisible()
+})

@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "project-architect": {
+      "source": "ersinkoc/project-architect",
+      "commit": "220653ca9a0c47f8bf3f0c2cc35f9faf688e4169",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "b980da8ca9af4203d29b92d2346f1b5a34faa1946fc8ffd8fd4967c7d574d1f8"
+    }
+  }
+}
