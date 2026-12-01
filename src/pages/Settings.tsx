@@ -18,7 +18,7 @@ export default function SettingsPage({ bank }: { bank: { version: number; publis
   return (
     <section aria-labelledby="settings-heading">
       <h2 id="settings-heading" className="text-xl font-semibold">Question bank refresh</h2>
-      <p className="mt-2 text-sm text-gray-600">
+      <p className="mt-2 text-sm text-muted">
         The question bank is version {bank.version}, published {bank.published_at}. A refresh adds reviewed
         questions in a pull request. The app shows them after that pull request is merged and the site is redeployed.
       </p>
@@ -41,12 +41,12 @@ export default function SettingsPage({ bank }: { bank: { version: number; publis
       <div className="mt-4 flex flex-wrap gap-2">
         <a href={workflowUrl} className={button}>Run a refresh on GitHub</a>
         {last.runUrl && (
-          <a href={last.runUrl} className="rounded border border-gray-400 px-4 py-2 font-medium hover:bg-gray-100">
+          <a href={last.runUrl} className="rounded border border-line-strong px-4 py-2 font-medium hover:bg-paper">
             Log of the last publish
           </a>
         )}
       </div>
-      <p className="mt-4 text-sm text-gray-600">
+      <p className="mt-4 text-sm text-muted">
         Changing the schedule means editing content/schedule.json in a pull request.
       </p>
     </section>

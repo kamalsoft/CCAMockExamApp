@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { z } from 'zod'
-import { BankSchema, DomainsSchema, QuestionSchema } from '../src/lib/schema.ts'
+import { BankSchema, DomainsSchema, QuestionSchema, TracksSchema } from '../src/lib/schema.ts'
 import { parseWalkthrough } from '../src/lib/walkthrough.ts'
 
 type Report = { errors: string[]; warnings: string[] }
@@ -99,7 +99,22 @@ function readJson(path: string): unknown {
   return JSON.parse(readFileSync(path, 'utf8'))
 }
 
+// The content root: tracks.json, schedule.json, and one folder per track.
 export const defaultContentDir = fileURLToPath(new URL('../content', import.meta.url))
+
+// Every live track needs a folder with domains.json, so the app never loads an empty track.
+export function checkTracks(tracksJson: unknown, hasDomains: (trackId: string) => boolean): Report {
+  const report: Report = { errors: [], warnings: [] }
+  const tracks = TracksSchema.safeParse(tracksJson)
+  if (!tracks.success) {
+    report.errors.push(...format('tracks.json', tracks.error))
+    return report
+  }
+  for (const t of tracks.data.tracks) {
+    if (t.status === 'live' && !hasDomains(t.id)) report.errors.push(`tracks.json: ${t.id} is live but has no content/${t.id}/domains.json`)
+  }
+  return report
+}
 
 export function readContent(contentDir: string) {
   const bankFile = join(contentDir, 'bank', 'questions.json')
@@ -122,8 +137,18 @@ export function readContent(contentDir: string) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const { domainsJson, bankJson, docs } = readContent(defaultContentDir)
-  const { errors, warnings } = checkContent(domainsJson, bankJson, docs)
+  const tracksJson = readJson(join(defaultContentDir, 'tracks.json'))
+  const tracks = checkTracks(tracksJson, (id) => existsSync(join(defaultContentDir, id, 'domains.json')))
+  const errors = [...tracks.errors]
+  const warnings: string[] = []
+  const live = TracksSchema.safeParse(tracksJson)
+  const built = live.success ? live.data.tracks.filter((tr) => tr.status === 'live' && existsSync(join(defaultContentDir, tr.id, 'domains.json'))) : []
+  for (const t of built) {
+    const { domainsJson, bankJson, docs } = readContent(join(defaultContentDir, t.id))
+    const checked = checkContent(domainsJson, bankJson, docs)
+    errors.push(...checked.errors.map((e) => `${t.id}: ${e}`))
+    warnings.push(...checked.warnings.map((w) => `${t.id}: ${w}`))
+  }
   for (const w of warnings) console.warn(`warning: ${w}`)
   for (const e of errors) console.error(`error: ${e}`)
   console.log(`content checked: ${errors.length} error(s), ${warnings.length} warning(s)`)

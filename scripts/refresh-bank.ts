@@ -8,12 +8,14 @@ import { isRefreshDue, ScheduleSchema } from '../src/lib/schedule.ts'
 import { BankSchema, QuestionSchema, type Question } from '../src/lib/schema.ts'
 
 const content = fileURLToPath(new URL('../content/', import.meta.url))
+// The question bank and drafts belong to the Architect track. The schedule stays at the content root.
+const architect = join(content, 'architect')
 const readJson = (path: string) => JSON.parse(readFileSync(join(content, path), 'utf8'))
 const writeJson = (path: string, data: unknown) => writeFileSync(join(content, path), JSON.stringify(data, null, 2) + '\n')
 
 // Questions are validated with the schema but kept as written, so the bank diff only adds the new questions.
 function readDrafts(): Question[] {
-  const dir = join(content, 'drafts')
+  const dir = join(architect, 'drafts')
   if (!existsSync(dir)) return []
   return readdirSync(dir)
     .filter((file) => file.endsWith('.json'))
@@ -34,12 +36,12 @@ function main() {
   const schedule = ScheduleSchema.parse(readJson('schedule.json'))
   if (process.env.FORCE !== 'true' && !isRefreshDue(schedule, now)) return report(false, 'not due')
 
-  const bank = readJson('bank/questions.json') as Bank
+  const bank = readJson('architect/bank/questions.json') as Bank
   BankSchema.parse(bank)
   const result = mergeReviewed(bank, readDrafts(), now.toISOString().slice(0, 10))
   if (result.added.length === 0) return report(false, 'no new reviewed questions')
 
-  writeJson('bank/questions.json', result.bank)
+  writeJson('architect/bank/questions.json', result.bank)
   const runUrl = process.env.GITHUB_RUN_ID
     ? `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`
     : null

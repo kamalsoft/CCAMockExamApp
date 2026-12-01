@@ -49,8 +49,8 @@ export function Results({ domains, questions, responses, restartLabel, onRestart
           return (
             <li key={q.id}>
               <p className="font-medium">{q.question}</p>
-              <p className={`text-sm ${isCorrect(q, answer) ? 'text-green-700' : 'text-red-700'}`}>
-                Your answer: {answer.join(', ') || 'none'} · {isCorrect(q, answer) ? 'Correct' : 'Incorrect'}
+              <p className={`text-sm ${isCorrect(q, answer) ? 'text-pass' : 'text-fail'}`}>
+                Your answer: {answer.join(', ') || 'none'}. {isCorrect(q, answer) ? 'Correct' : 'Incorrect'}.
               </p>
               <Explanation question={q} />
             </li>

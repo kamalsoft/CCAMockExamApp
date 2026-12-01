@@ -49,6 +49,6 @@ const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
 export function describeSchedule(schedule: Schedule): string {
   const day = capitalize(schedule.weekday)
-  if (schedule.period === 'weekly') return `Every ${day} at ${schedule.time} UTC`
-  return `The ${schedule.weekOfMonth} ${day} of each month at ${schedule.time} UTC`
+  if (schedule.period === 'weekly') return `Every ${day} at ${schedule.time} Coordinated Universal Time`
+  return `The ${schedule.weekOfMonth} ${day} of each month at ${schedule.time} Coordinated Universal Time`
 }

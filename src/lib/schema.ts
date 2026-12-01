@@ -67,5 +67,23 @@ export const BankSchema = z.object({
   questions: z.array(QuestionSchema),
 })
 
+// A role path. Only live tracks have content folders built into the app.
+export const TrackSchema = z.object({
+  id: z.string().regex(/^[a-z][a-z-]*$/),
+  name: text,
+  summary: text,
+  status: z.enum(['live', 'coming-soon']),
+  // Placeholder content for testing the layout. The app says so on every page of the track.
+  mock: z.boolean().optional(),
+})
+
+export const TracksSchema = z
+  .object({ tracks: z.array(TrackSchema).min(1) })
+  .superRefine((t, ctx) => {
+    const ids = t.tracks.map((tr) => tr.id)
+    if (new Set(ids).size !== ids.length) ctx.addIssue({ code: 'custom', message: 'track ids must be unique', path: ['tracks'] })
+  })
+
 export type Domain = z.infer<typeof DomainSchema>
+export type Track = z.infer<typeof TrackSchema>
 export type Question = z.infer<typeof QuestionSchema>

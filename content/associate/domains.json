@@ -1,0 +1,26 @@
+[
+  {
+    "id": "d1",
+    "name": "Working with Claude day to day (placeholder weight)",
+    "weight": 40,
+    "description": "Learning path sections from the Claude Associate path page. The weight is a placeholder until the exam guide is checked.",
+    "walkthroughId": "mock-1",
+    "labId": "mock-lab-1"
+  },
+  {
+    "id": "d2",
+    "name": "Finding a use case and using it responsibly (placeholder weight)",
+    "weight": 30,
+    "description": "Learning path sections from the Claude Associate path page. The weight is a placeholder until the exam guide is checked.",
+    "walkthroughId": "mock-2",
+    "labId": "mock-lab-2"
+  },
+  {
+    "id": "d3",
+    "name": "Foundations and your function (placeholder weight)",
+    "weight": 30,
+    "description": "Learning path sections from the Claude Associate path page. The weight is a placeholder until the exam guide is checked.",
+    "walkthroughId": "mock-3",
+    "labId": "mock-lab-3"
+  }
+]

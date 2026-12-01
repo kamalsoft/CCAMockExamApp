@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Explanation } from '../components/Explanation.tsx'
-import { button, QuestionCard } from '../components/QuestionCard.tsx'
+import { button, QuestionCard, secondary } from '../components/QuestionCard.tsx'
 import { Results } from '../components/Results.tsx'
 import { isCorrect, selectQuestions, type Difficulty, type Responses } from '../lib/drill.ts'
 import { makeAttempt, type Attempt, type DrillSnapshot } from '../lib/progress.ts'
@@ -9,7 +9,6 @@ import type { Domain, Question } from '../lib/schema.ts'
 type Props = { domains: Domain[]; questions: Question[] }
 type Settings = { domainIds: string[]; difficulty: Difficulty; explainImmediately: boolean }
 
-const secondary = 'rounded border border-gray-400 px-4 py-2 font-medium hover:bg-gray-100'
 
 export function Drill({ domains, questions, saved, domainId, onSave, onComplete }: Props & {
   saved: DrillSnapshot | null
@@ -98,7 +97,7 @@ export function Drill({ domains, questions, saved, domainId, onSave, onComplete 
       restartLabel="New drill"
       onRestart={() => setSet(null)}
     >
-      <a href="#home" className="text-sm text-gray-600 hover:text-blue-700">← Home</a>
+      <a href="#track" className="text-sm text-muted hover:text-accent">Back to overview</a>
     </Results>
   )
 }
@@ -125,7 +124,7 @@ function Setup({ domains, questions, settings, onChange, saved, notice, onResume
     <section aria-labelledby="setup-heading">
       <div className="flex items-center justify-between">
         <h2 id="setup-heading" className="text-xl font-semibold">Domain drill</h2>
-        <a href="#home" className="text-sm text-gray-600 hover:text-blue-700">← Home</a>
+        <a href="#track" className="text-sm text-muted hover:text-accent">Back to overview</a>
       </div>
       <fieldset className="mt-4">
         <legend className="font-medium">Domains</legend>
@@ -139,7 +138,7 @@ function Setup({ domains, questions, settings, onChange, saved, notice, onResume
                 disabled={count === 0}
                 onChange={() => toggleDomain(d.id)}
               />
-              <span className={count === 0 ? 'text-gray-400' : ''}>
+              <span className={count === 0 ? 'text-muted' : ''}>
                 {d.name} ({count} {count === 1 ? 'question' : 'questions'})
               </span>
             </label>
@@ -150,7 +149,7 @@ function Setup({ domains, questions, settings, onChange, saved, notice, onResume
       <label className="mt-4 block">
         <span className="font-medium">Difficulty</span>
         <select
-          className="ml-2 rounded border border-gray-400 px-2 py-1"
+          className="ml-2 rounded border border-line-strong px-2 py-1"
           value={settings.difficulty}
           onChange={(e) => onChange({ ...settings, difficulty: e.target.value as Difficulty })}
         >
@@ -170,9 +169,9 @@ function Setup({ domains, questions, settings, onChange, saved, notice, onResume
         Show the explanation right after each answer (otherwise at the end)
       </label>
 
-      {notice && <p role="status" className="mt-4 text-red-700">{notice}</p>}
+      {notice && <p role="status" className="mt-4 text-fail">{notice}</p>}
       {saved && (
-        <div role="status" className="mt-4 rounded border border-gray-400 p-4">
+        <div role="status" className="mt-4 rounded border border-line-strong p-4">
           <p>
             You have a paused drill: {Object.keys(saved.responses).length} of {saved.questionIds.length} answered.
           </p>
@@ -183,13 +182,13 @@ function Setup({ domains, questions, settings, onChange, saved, notice, onResume
         </div>
       )}
 
-      <p className="mt-4 text-gray-600" aria-live="polite">
+      <p className="mt-4 text-muted" aria-live="polite">
         {matching} {matching === 1 ? 'question matches' : 'questions match'}
       </p>
       <button type="button" className={`${button} mt-2`} disabled={matching === 0} onClick={onStart}>
         Start drill
       </button>
-      {saved && <p className="mt-2 text-sm text-gray-600">Starting a new drill replaces the paused one.</p>}
+      {saved && <p className="mt-2 text-sm text-muted">Starting a new drill replaces the paused one.</p>}
     </section>
   )
 }
@@ -214,8 +213,8 @@ function QuestionView({ question, position, domainName, explainImmediately, onAn
 
   return (
     <section ref={top} tabIndex={-1} className="focus:outline-none">
-      <p className="text-sm text-gray-600">
-        {position} · {domainName} · {question.difficulty}
+      <p className="text-sm text-muted">
+        {position}, {domainName}, {question.difficulty}
       </p>
       <QuestionCard question={question} selected={selected} onChange={setSelected} disabled={submitted} />
 
@@ -224,7 +223,7 @@ function QuestionView({ question, position, domainName, explainImmediately, onAn
           <button type="button" className={secondary} aria-expanded={hintShown} onClick={() => setHintShown(!hintShown)}>
             {hintShown ? 'Hide hint' : 'Show hint'}
           </button>
-          {hintShown && <p className="mt-2 text-sm text-gray-700">{question.hint}</p>}
+          {hintShown && <p className="mt-2 text-sm text-ink-soft">{question.hint}</p>}
         </div>
       ) : (
         <div className="mt-4">
@@ -241,7 +240,7 @@ function QuestionView({ question, position, domainName, explainImmediately, onAn
       )}
       {submitted && (
         <div role="status">
-          <p className={`mt-4 font-semibold ${isCorrect(question, selected) ? 'text-green-700' : 'text-red-700'}`}>
+          <p className={`mt-4 font-semibold ${isCorrect(question, selected) ? 'text-pass' : 'text-fail'}`}>
             {isCorrect(question, selected) ? 'Correct' : 'Incorrect'}
           </p>
           <Explanation question={question} />

@@ -1,12 +1,12 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
-import { withName } from './session.ts'
+import { signedIn } from './session.ts'
 
-const bank = JSON.parse(readFileSync(new URL('../../content/bank/questions.json', import.meta.url), 'utf8'))
+const bank = JSON.parse(readFileSync(new URL('../../content/architect/bank/questions.json', import.meta.url), 'utf8'))
 
-test('home asks for a name before showing the navigation', async ({ page }) => {
-  await page.goto('/')
-  await expect(page.getByRole('heading', { name: 'Welcome to CCA Mock Exam' })).toBeVisible()
+test('signed out, the app asks for a name before anything else, and Continue waits for one', async ({ page }) => {
+  await page.goto('/#exam')
+  await expect(page.getByRole('heading', { name: 'Sign in to continue' })).toBeVisible()
   await expect(page.getByLabel('What should we call you?')).toBeVisible()
   const continueButton = page.getByRole('button', { name: 'Continue' })
   await expect(continueButton).toBeDisabled()
@@ -15,41 +15,51 @@ test('home asks for a name before showing the navigation', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Mock Exam' })).toHaveCount(0)
 })
 
-test('entering a name shows the navigation, and logout asks again after a reload', async ({ page }) => {
-  await page.goto('/')
-  await page.getByLabel('What should we call you?').fill('Tester')
-  await page.getByRole('button', { name: 'Continue' }).click()
-  await expect(page.getByRole('heading', { name: 'Welcome back, Tester!' })).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Mock Exam' })).toBeVisible()
-  await page.getByRole('button', { name: 'Log out' }).click()
-  await expect(page.getByLabel('What should we call you?')).toBeVisible()
-  expect(await page.evaluate("sessionStorage.getItem('cca-user-v1')")).toBeNull()
-  await page.reload()
-  await expect(page.getByLabel('What should we call you?')).toBeVisible()
-})
-
-test('the name is trimmed, kept for the tab on reload, and not kept in local storage', async ({ page }) => {
+test('creating a profile signs in and shows the path chooser; sign out returns to sign-in', async ({ page }) => {
   await page.goto('/')
   await page.getByLabel('What should we call you?').fill('  Ada  ')
   await page.getByRole('button', { name: 'Continue' }).click()
-  expect(await page.evaluate("sessionStorage.getItem('cca-user-v1')")).toBe('Ada')
-  expect(await page.evaluate("localStorage.getItem('cca-user-v1')")).toBeNull()
+  await expect(page.getByRole('heading', { name: 'Choose your path, Ada' })).toBeVisible()
+  await page.getByRole('button', { name: 'Sign out' }).click()
+  await expect(page.getByRole('heading', { name: 'Sign in to continue' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Sign in as Ada' })).toBeVisible()
+})
+
+test('a profile stays on this device across reloads and can be signed into again', async ({ page }) => {
+  await page.goto('/')
+  await page.getByLabel('What should we call you?').fill('Ada')
+  await page.getByRole('button', { name: 'Continue' }).click()
+  await page.getByRole('button', { name: 'Sign out' }).click()
   await page.reload()
-  await expect(page.getByRole('heading', { name: 'Welcome back, Ada!' })).toBeVisible()
+  await page.getByRole('button', { name: 'Sign in as Ada' }).click()
+  await expect(page.getByRole('heading', { name: 'Choose your path, Ada' })).toBeVisible()
+  expect(await page.evaluate("localStorage.getItem('cca-profile-v1')")).toBe('Ada')
+})
+
+test('the chooser lists all five paths; only live paths open, the rest say coming soon', async ({ page }) => {
+  await signedIn(page)
+  await page.goto('/')
+  for (const name of ['Claude Associate', 'Claude Developer', 'Claude Certified Architect', 'Claude Forward Deployed Engineer', 'Claude Sales']) {
+    await expect(page.getByRole('heading', { name, level: 3 })).toBeVisible()
+  }
+  await expect(page.getByText('Content coming soon')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /Claude Developer/ })).toBeVisible()
+  await page.getByRole('button', { name: /Claude Certified Architect/ }).click()
+  await expect(page.getByRole('heading', { name: 'Get started with a mode' })).toBeVisible()
 })
 
 test('home page loads', async ({ page }) => {
-  await withName(page)
-  await page.goto('/')
-  await expect(page.getByRole('heading', { name: 'CCA Mock Exam', level: 1 })).toBeVisible()
+  await signedIn(page)
+  await page.goto('/#track')
+  await expect(page.getByRole('heading', { name: 'Claude Certified Architect Mock Exam', level: 1 })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Get started with a mode' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Mock Exam' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Domain Drill' })).toBeVisible()
 })
 
 test('navigation cards and domain links point to each mode', async ({ page }) => {
-  await withName(page)
-  await page.goto('/')
+  await signedIn(page)
+  await page.goto('/#track')
   const hrefs = {
     'Mock Exam': '#exam',
     'Question Bank': '#bank',
@@ -68,8 +78,8 @@ test('navigation cards and domain links point to each mode', async ({ page }) =>
 })
 
 test('question bank card count matches the Question Bank page', async ({ page }) => {
-  await withName(page)
-  await page.goto('/')
+  await signedIn(page)
+  await page.goto('/#track')
   const card = await page.getByRole('link', { name: /Question Bank/ }).textContent()
   const homeCount = card!.match(/(\d+) questions/)![1]
   expect(Number(homeCount)).toBe(bank.questions.length)
@@ -78,8 +88,8 @@ test('question bank card count matches the Question Bank page', async ({ page })
 })
 
 test('the publish date is shown as stored on Home and the Bank page', async ({ page }) => {
-  await withName(page)
-  await page.goto('/')
+  await signedIn(page)
+  await page.goto('/#track')
   await expect(page.getByRole('link', { name: /Question Bank/ })).toContainText(`published ${bank.published_at}.`)
   await page.goto('/#bank')
   await expect(page.getByText(`published ${bank.published_at}.`)).toBeVisible()
@@ -87,25 +97,25 @@ test('the publish date is shown as stored on Home and the Bank page', async ({ p
 
 test('the app stays light even when the system prefers dark', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' })
-  await withName(page)
-  await page.goto('/')
+  await signedIn(page)
+  await page.goto('/#track')
   await expect(page.getByRole('heading', { name: 'Get started with a mode' })).toBeVisible()
   expect(await page.evaluate("document.documentElement.className")).toBe('')
-  expect(await page.evaluate("getComputedStyle(document.querySelector('a[href=\"#exam\"]')).backgroundColor")).toBe('rgb(255, 255, 255)')
+  expect(await page.evaluate("getComputedStyle(document.body).backgroundColor")).toBe('rgb(244, 246, 245)')
 })
 
 test('mock exam page loads from home', async ({ page }) => {
-  await withName(page)
-  await page.goto('/')
+  await signedIn(page)
+  await page.goto('/#track')
   await page.click('a[href="#exam"]')
   await expect(page.getByRole('heading', { level: 2, name: 'Mock exam' })).toBeVisible()
 })
 
 test('a domain card opens the drill with that domain selected', async ({ page }) => {
-  const domains = JSON.parse(readFileSync(new URL('../../content/domains.json', import.meta.url), 'utf8'))
+  const domains = JSON.parse(readFileSync(new URL('../../content/architect/domains.json', import.meta.url), 'utf8'))
   const name = (id: string) => domains.find((d: { id: string }) => d.id === id).name
-  await withName(page)
-  await page.goto('/')
+  await signedIn(page)
+  await page.goto('/#track')
   await page.click('a[href="#drill?domain=d2"]')
   await expect(page.getByRole('heading', { name: 'Domain drill' })).toBeVisible()
   await expect(page.getByLabel(name('d2'), { exact: false })).toBeChecked()
@@ -113,6 +123,24 @@ test('a domain card opens the drill with that domain selected', async ({ page })
 })
 
 test('drill page loads directly', async ({ page }) => {
+  await signedIn(page)
   await page.goto('#drill')
   await expect(page.getByRole('heading', { name: 'Domain drill' })).toBeVisible()
+})
+
+test('every path opens with a mock banner and its placeholder sections work', async ({ page }) => {
+  for (const name of ['Claude Associate', 'Claude Developer', 'Claude Forward Deployed Engineer', 'Claude Sales']) {
+    await signedIn(page)
+    await page.goto('/')
+    await page.getByRole('button', { name: new RegExp(name) }).click()
+    await expect(page.getByRole('note')).toContainText('Mock content')
+    await expect(page.getByRole('heading', { name: 'Get started with a mode' })).toBeVisible()
+    await page.goto('/#drill')
+    await expect(page.getByLabel(/placeholder/).first()).toBeVisible()
+    await page.goto('/#walkthrough-d1')
+    await expect(page.getByRole('heading', { level: 2 }).first()).toBeVisible()
+    await page.goto('/#lab-d1')
+    await expect(page.getByText(/placeholder/).first()).toBeVisible()
+    await page.evaluate(() => localStorage.clear())
+  }
 })

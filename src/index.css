@@ -1,18 +1,65 @@
 @import "tailwindcss";
+@import "@fontsource-variable/newsreader";
+@import "@fontsource-variable/ibm-plex-sans";
+
+/* Design tokens. Palette and type are chosen for a calm, exam-room feel: paper, ink and one spruce accent. */
+@theme {
+  --color-paper: #f4f6f5;
+  --color-surface: #ffffff;
+  --color-ink: #15211f;
+  --color-ink-soft: #33413f;
+  --color-muted: #5b6866;
+  --color-rule: #d8e0dd;
+  --color-line-strong: #9aa8a4;
+  --color-accent: #0d5c58;
+  --color-accent-strong: #0a4845;
+  --color-accent-soft: #e4efed;
+  --color-pass: #1e6b43;
+  --color-fail: #9e3a2e;
+  --color-fail-soft: #f8ebe9;
+  --color-caution: #8a5a00;
+  --color-caution-soft: #fbf3e0;
+  --color-caution-line: #e0b860;
+
+  --font-serif: "Newsreader Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "IBM Plex Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --radius-md: 0.25rem;
+}
+
+@layer base {
+  html { background: var(--color-paper); }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: var(--font-serif); color: var(--color-ink); letter-spacing: -0.01em; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
 
 /* Rendered Markdown in walkthroughs and lab pages. */
 .doc > * + * { margin-top: 0.75rem; }
-.doc { margin-top: 0.75rem; line-height: 1.6; }
-.doc h2 { font-size: 1.25rem; font-weight: 600; margin-top: 1.5rem; }
-.doc h3 { font-size: 1.125rem; font-weight: 600; margin-top: 1.25rem; }
+.doc { margin-top: 0.75rem; line-height: 1.65; max-width: 68ch; }
+.doc h2 { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 500; margin-top: 2rem; }
+.doc h3 { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 500; margin-top: 1.5rem; }
 .doc h4 { font-weight: 600; margin-top: 1rem; }
 .doc ul { list-style: disc; padding-left: 1.25rem; }
 .doc ol { list-style: decimal; padding-left: 1.25rem; }
 .doc li + li { margin-top: 0.25rem; }
 .doc li:has(> input[type='checkbox']) { list-style: none; margin-left: -1.25rem; }
-.doc a { color: var(--color-blue-700); text-decoration: underline; }
-.doc code { font-family: var(--font-mono); font-size: 0.875em; background: var(--color-gray-100); padding: 0 0.25rem; border-radius: 0.25rem; }
-.doc pre { background: var(--color-gray-900); color: var(--color-gray-100); padding: 0.75rem 1rem; border-radius: 0.375rem; overflow-x: auto; }
+.doc a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
+.doc code { font-family: var(--font-mono); font-size: 0.875em; background: var(--color-accent-soft); padding: 0 0.25rem; border-radius: var(--radius-md); }
+.doc pre { background: var(--color-ink); color: var(--color-surface); padding: 0.75rem 1rem; border-radius: var(--radius-md); overflow-x: auto; }
 .doc pre code { background: none; padding: 0; color: inherit; }
 .doc table { display: block; overflow-x: auto; width: 100%; border-collapse: collapse; font-size: 0.875rem; }
-.doc th, .doc td { border: 1px solid var(--color-gray-300); padding: 0.375rem 0.5rem; text-align: left; vertical-align: top; }
+.doc th, .doc td { border-bottom: 1px solid var(--color-rule); padding: 0.4rem 0.5rem; text-align: left; vertical-align: top; }
+.doc th { color: var(--color-muted); font-weight: 500; }

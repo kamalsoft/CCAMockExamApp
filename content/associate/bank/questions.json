@@ -1,0 +1,570 @@
+{
+  "version": 1,
+  "published_at": "2026-11-30",
+  "questions": [
+    {
+      "id": "d1-001",
+      "domain": "d1",
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": "MOCK PLACEHOLDER. This question is for testing the layout only. It is not from the Claude Associate exam.",
+      "hint": "Placeholder hint: the correct option is the one labelled as correct in the explanation.",
+      "question": "Placeholder question 1 for mock domain 1: which option is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Placeholder correct option for question 1."
+        },
+        {
+          "key": "B",
+          "text": "Placeholder wrong option B for question 1."
+        },
+        {
+          "key": "C",
+          "text": "Placeholder wrong option C for question 1."
+        },
+        {
+          "key": "D",
+          "text": "Placeholder wrong option D for question 1."
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": {
+        "correct": "Placeholder explanation: option A is the correct answer in this mock question.",
+        "distractors": {
+          "B": "Placeholder: option B is wrong in this mock question.",
+          "C": "Placeholder: option C is wrong in this mock question.",
+          "D": "Placeholder: option D is wrong in this mock question."
+        }
+      },
+      "concepts": [
+        "Prompting and Task Execution"
+      ],
+      "source": "original",
+      "sources": [],
+      "review_status": "reviewed",
+      "reviewed_by": "MOCK placeholder (not reviewed)",
+      "reviewed_at": "2026-11-30",
+      "published_at": "2026-11-30"
+    },
+    {
+      "id": "d1-002",
+      "domain": "d1",
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": "MOCK PLACEHOLDER. This question is for testing the layout only. It is not from the Claude Associate exam.",
+      "hint": "Placeholder hint: the correct option is the one labelled as correct in the explanation.",
+      "question": "Placeholder question 2 for mock domain 1: which option is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Placeholder correct option for question 2."
+        },
+        {
+          "key": "B",
+          "text": "Placeholder wrong option B for question 2."
+        },
+        {
+          "key": "C",
+          "text": "Placeholder wrong option C for question 2."
+        },
+        {
+          "key": "D",
+          "text": "Placeholder wrong option D for question 2."
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": {
+        "correct": "Placeholder explanation: option A is the correct answer in this mock question.",
+        "distractors": {
+          "B": "Placeholder: option B is wrong in this mock question.",
+          "C": "Placeholder: option C is wrong in this mock question.",
+          "D": "Placeholder: option D is wrong in this mock question."
+        }
+      },
+      "concepts": [
+        "Evaluating and Validating Claude's Output"
+      ],
+      "source": "original",
+      "sources": [],
+      "review_status": "reviewed",
+      "reviewed_by": "MOCK placeholder (not reviewed)",
+      "reviewed_at": "2026-11-30",
+      "published_at": "2026-11-30"
+    },
+    {
+      "id": "d1-003",
+      "domain": "d1",
+      "difficulty": "hard",
+      "type": "single",
+      "scenario": "MOCK PLACEHOLDER. This question is for testing the layout only. It is not from the Claude Associate exam.",
+      "hint": "Placeholder hint: the correct option is the one labelled as correct in the explanation.",
+      "question": "Placeholder question 3 for mock domain 1: which option is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Placeholder correct option for question 3."
+        },
+        {
+          "key": "B",
+          "text": "Placeholder wrong option B for question 3."
+        },
+        {
+          "key": "C",
+          "text": "Placeholder wrong option C for question 3."
+        },
+        {
+          "key": "D",
+          "text": "Placeholder wrong option D for question 3."
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": {
+        "correct": "Placeholder explanation: option A is the correct answer in this mock question.",
+        "distractors": {
+          "B": "Placeholder: option B is wrong in this mock question.",
+          "C": "Placeholder: option C is wrong in this mock question.",
+          "D": "Placeholder: option D is wrong in this mock question."
+        }
+      },
+      "concepts": [
+        "Prompting and Task Execution"
+      ],
+      "source": "original",
+      "sources": [],
+      "review_status": "reviewed",
+      "reviewed_by": "MOCK placeholder (not reviewed)",
+      "reviewed_at": "2026-11-30",
+      "published_at": "2026-11-30"
+    },
+    {
+      "id": "d1-004",
+      "domain": "d1",
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": "MOCK PLACEHOLDER. This question is for testing the layout only. It is not from the Claude Associate exam.",
+      "hint": "Placeholder hint: the correct option is the one labelled as correct in the explanation.",
+      "question": "Placeholder question 4 for mock domain 1: which option is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Placeholder correct option for question 4."
+        },
+        {
+          "key": "B",
+          "text": "Placeholder wrong option B for question 4."
+        },
+        {
+          "key": "C",
+          "text": "Placeholder wrong option C for question 4."
+        },
+        {
+          "key": "D",
+          "text": "Placeholder wrong option D for question 4."
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": {
+        "correct": "Placeholder explanation: option A is the correct answer in this mock question.",
+        "distractors": {
+          "B": "Placeholder: option B is wrong in this mock question.",
+          "C": "Placeholder: option C is wrong in this mock question.",
+          "D": "Placeholder: option D is wrong in this mock question."
+        }
+      },
+      "concepts": [
+        "Evaluating and Validating Claude's Output"
+      ],
+      "source": "original",
+      "sources": [],
+      "review_status": "reviewed",
+      "reviewed_by": "MOCK placeholder (not reviewed)",
+      "reviewed_at": "2026-11-30",
+      "published_at": "2026-11-30"
+    },
+    {
+      "id": "d2-001",
+      "domain": "d2",
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": "MOCK PLACEHOLDER. This question is for testing the layout only. It is not from the Claude Associate exam.",
+      "hint": "Placeholder hint: the correct option is the one labelled as correct in the explanation.",
+      "question": "Placeholder question 1 for mock domain 2: which option is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Placeholder correct option for question 1."
+        },
+        {
+          "key": "B",
+          "text": "Placeholder wrong option B for question 1."
+        },
+        {
+          "key": "C",
+          "text": "Placeholder wrong option C for question 1."
+        },
+        {
+          "key": "D",
+          "text": "Placeholder wrong option D for question 1."
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": {
+        "correct": "Placeholder explanation: option A is the correct answer in this mock question.",
+        "distractors": {
+          "B": "Placeholder: option B is wrong in this mock question.",
+          "C": "Placeholder: option C is wrong in this mock question.",
+          "D": "Placeholder: option D is wrong in this mock question."
+        }
+      },
+      "concepts": [
+        "Workflow Integration and Solution Design"
+      ],
+      "source": "original",
+      "sources": [],
+      "review_status": "reviewed",
+      "reviewed_by": "MOCK placeholder (not reviewed)",
+      "reviewed_at": "2026-11-30",
+      "published_at": "2026-11-30"
+    },
+    {
+      "id": "d2-002",
+      "domain": "d2",
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": "MOCK PLACEHOLDER. This question is for testing the layout only. It is not from the Claude Associate exam.",
+      "hint": "Placeholder hint: the correct option is the one labelled as correct in the explanation.",
+      "question": "Placeholder question 2 for mock domain 2: which option is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Placeholder correct option for question 2."
+        },
+        {
+          "key": "B",
+          "text": "Placeholder wrong option B for question 2."
+        },
+        {
+          "key": "C",
+          "text": "Placeholder wrong option C for question 2."
+        },
+        {
+          "key": "D",
+          "text": "Placeholder wrong option D for question 2."
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": {
+        "correct": "Placeholder explanation: option A is the correct answer in this mock question.",
+        "distractors": {
+          "B": "Placeholder: option B is wrong in this mock question.",
+          "C": "Placeholder: option C is wrong in this mock question.",
+          "D": "Placeholder: option D is wrong in this mock question."
+        }
+      },
+      "concepts": [
+        "Governance and responsible use"
+      ],
+      "source": "original",
+      "sources": [],
+      "review_status": "reviewed",
+      "reviewed_by": "MOCK placeholder (not reviewed)",
+      "reviewed_at": "2026-11-30",
+      "published_at": "2026-11-30"
+    },
+    {
+      "id": "d2-003",
+      "domain": "d2",
+      "difficulty": "hard",
+      "type": "single",
+      "scenario": "MOCK PLACEHOLDER. This question is for testing the layout only. It is not from the Claude Associate exam.",
+      "hint": "Placeholder hint: the correct option is the one labelled as correct in the explanation.",
+      "question": "Placeholder question 3 for mock domain 2: which option is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Placeholder correct option for question 3."
+        },
+        {
+          "key": "B",
+          "text": "Placeholder wrong option B for question 3."
+        },
+        {
+          "key": "C",
+          "text": "Placeholder wrong option C for question 3."
+        },
+        {
+          "key": "D",
+          "text": "Placeholder wrong option D for question 3."
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": {
+        "correct": "Placeholder explanation: option A is the correct answer in this mock question.",
+        "distractors": {
+          "B": "Placeholder: option B is wrong in this mock question.",
+          "C": "Placeholder: option C is wrong in this mock question.",
+          "D": "Placeholder: option D is wrong in this mock question."
+        }
+      },
+      "concepts": [
+        "Workflow Integration and Solution Design"
+      ],
+      "source": "original",
+      "sources": [],
+      "review_status": "reviewed",
+      "reviewed_by": "MOCK placeholder (not reviewed)",
+      "reviewed_at": "2026-11-30",
+      "published_at": "2026-11-30"
+    },
+    {
+      "id": "d2-004",
+      "domain": "d2",
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": "MOCK PLACEHOLDER. This question is for testing the layout only. It is not from the Claude Associate exam.",
+      "hint": "Placeholder hint: the correct option is the one labelled as correct in the explanation.",
+      "question": "Placeholder question 4 for mock domain 2: which option is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Placeholder correct option for question 4."
+        },
+        {
+          "key": "B",
+          "text": "Placeholder wrong option B for question 4."
+        },
+        {
+          "key": "C",
+          "text": "Placeholder wrong option C for question 4."
+        },
+        {
+          "key": "D",
+          "text": "Placeholder wrong option D for question 4."
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": {
+        "correct": "Placeholder explanation: option A is the correct answer in this mock question.",
+        "distractors": {
+          "B": "Placeholder: option B is wrong in this mock question.",
+          "C": "Placeholder: option C is wrong in this mock question.",
+          "D": "Placeholder: option D is wrong in this mock question."
+        }
+      },
+      "concepts": [
+        "Governance and responsible use"
+      ],
+      "source": "original",
+      "sources": [],
+      "review_status": "reviewed",
+      "reviewed_by": "MOCK placeholder (not reviewed)",
+      "reviewed_at": "2026-11-30",
+      "published_at": "2026-11-30"
+    },
+    {
+      "id": "d3-001",
+      "domain": "d3",
+      "difficulty": "easy",
+      "type": "single",
+      "scenario": "MOCK PLACEHOLDER. This question is for testing the layout only. It is not from the Claude Associate exam.",
+      "hint": "Placeholder hint: the correct option is the one labelled as correct in the explanation.",
+      "question": "Placeholder question 1 for mock domain 3: which option is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Placeholder correct option for question 1."
+        },
+        {
+          "key": "B",
+          "text": "Placeholder wrong option B for question 1."
+        },
+        {
+          "key": "C",
+          "text": "Placeholder wrong option C for question 1."
+        },
+        {
+          "key": "D",
+          "text": "Placeholder wrong option D for question 1."
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": {
+        "correct": "Placeholder explanation: option A is the correct answer in this mock question.",
+        "distractors": {
+          "B": "Placeholder: option B is wrong in this mock question.",
+          "C": "Placeholder: option C is wrong in this mock question.",
+          "D": "Placeholder: option D is wrong in this mock question."
+        }
+      },
+      "concepts": [
+        "AI Capabilities and Limitations"
+      ],
+      "source": "original",
+      "sources": [],
+      "review_status": "reviewed",
+      "reviewed_by": "MOCK placeholder (not reviewed)",
+      "reviewed_at": "2026-11-30",
+      "published_at": "2026-11-30"
+    },
+    {
+      "id": "d3-002",
+      "domain": "d3",
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": "MOCK PLACEHOLDER. This question is for testing the layout only. It is not from the Claude Associate exam.",
+      "hint": "Placeholder hint: the correct option is the one labelled as correct in the explanation.",
+      "question": "Placeholder question 2 for mock domain 3: which option is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Placeholder correct option for question 2."
+        },
+        {
+          "key": "B",
+          "text": "Placeholder wrong option B for question 2."
+        },
+        {
+          "key": "C",
+          "text": "Placeholder wrong option C for question 2."
+        },
+        {
+          "key": "D",
+          "text": "Placeholder wrong option D for question 2."
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": {
+        "correct": "Placeholder explanation: option A is the correct answer in this mock question.",
+        "distractors": {
+          "B": "Placeholder: option B is wrong in this mock question.",
+          "C": "Placeholder: option C is wrong in this mock question.",
+          "D": "Placeholder: option D is wrong in this mock question."
+        }
+      },
+      "concepts": [
+        "Claude 101"
+      ],
+      "source": "original",
+      "sources": [],
+      "review_status": "reviewed",
+      "reviewed_by": "MOCK placeholder (not reviewed)",
+      "reviewed_at": "2026-11-30",
+      "published_at": "2026-11-30"
+    },
+    {
+      "id": "d3-003",
+      "domain": "d3",
+      "difficulty": "hard",
+      "type": "single",
+      "scenario": "MOCK PLACEHOLDER. This question is for testing the layout only. It is not from the Claude Associate exam.",
+      "hint": "Placeholder hint: the correct option is the one labelled as correct in the explanation.",
+      "question": "Placeholder question 3 for mock domain 3: which option is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Placeholder correct option for question 3."
+        },
+        {
+          "key": "B",
+          "text": "Placeholder wrong option B for question 3."
+        },
+        {
+          "key": "C",
+          "text": "Placeholder wrong option C for question 3."
+        },
+        {
+          "key": "D",
+          "text": "Placeholder wrong option D for question 3."
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": {
+        "correct": "Placeholder explanation: option A is the correct answer in this mock question.",
+        "distractors": {
+          "B": "Placeholder: option B is wrong in this mock question.",
+          "C": "Placeholder: option C is wrong in this mock question.",
+          "D": "Placeholder: option D is wrong in this mock question."
+        }
+      },
+      "concepts": [
+        "AI Capabilities and Limitations"
+      ],
+      "source": "original",
+      "sources": [],
+      "review_status": "reviewed",
+      "reviewed_by": "MOCK placeholder (not reviewed)",
+      "reviewed_at": "2026-11-30",
+      "published_at": "2026-11-30"
+    },
+    {
+      "id": "d3-004",
+      "domain": "d3",
+      "difficulty": "medium",
+      "type": "single",
+      "scenario": "MOCK PLACEHOLDER. This question is for testing the layout only. It is not from the Claude Associate exam.",
+      "hint": "Placeholder hint: the correct option is the one labelled as correct in the explanation.",
+      "question": "Placeholder question 4 for mock domain 3: which option is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Placeholder correct option for question 4."
+        },
+        {
+          "key": "B",
+          "text": "Placeholder wrong option B for question 4."
+        },
+        {
+          "key": "C",
+          "text": "Placeholder wrong option C for question 4."
+        },
+        {
+          "key": "D",
+          "text": "Placeholder wrong option D for question 4."
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": {
+        "correct": "Placeholder explanation: option A is the correct answer in this mock question.",
+        "distractors": {
+          "B": "Placeholder: option B is wrong in this mock question.",
+          "C": "Placeholder: option C is wrong in this mock question.",
+          "D": "Placeholder: option D is wrong in this mock question."
+        }
+      },
+      "concepts": [
+        "Claude 101"
+      ],
+      "source": "original",
+      "sources": [],
+      "review_status": "reviewed",
+      "reviewed_by": "MOCK placeholder (not reviewed)",
+      "reviewed_at": "2026-11-30",
+      "published_at": "2026-11-30"
+    }
+  ]
+}

@@ -3,6 +3,12 @@ import type { LabPage } from '../lib/content-index.ts'
 import type { Domain } from '../lib/schema.ts'
 import { DocIndex } from './Walkthrough.tsx'
 
+// Placeholder output for mock labs (ids start with `mock-`), so their Labs page works without a real lab.
+const mockLabOutputs = {
+  failing: ['ℹ tests 1', 'ℹ pass 0', 'ℹ fail 1', '✖ placeholder check has not passed yet'],
+  passing: ['▶ Placeholder check', '  ✔ placeholder check passes', 'ℹ tests 1', 'ℹ pass 1', 'ℹ fail 0'],
+}
+
 // Expected test outputs for each lab (simulated runs)
 const labTestOutputs: Record<string, { failing: string[]; passing: string[] }> = {
   'd1': {
@@ -32,7 +38,7 @@ const labTestOutputs: Record<string, { failing: string[]; passing: string[] }> =
     passing: [
       '▶ Part 1: searchCustomers',
       '  ✔ handles missing query validation',
-      '  ✔ returns JSON customers array',
+      '  ✔ returns JavaScript Object Notation customers array',
       '  ✔ reports errors correctly',
       '▶ Part 2: callWithRetry',
       '  ✔ returns immediately on success',
@@ -54,8 +60,8 @@ const labTestOutputs: Record<string, { failing: string[]; passing: string[] }> =
       '▶ Skills',
       '  ✔ /release command works',
       '  ✔ /dep-audit spawns subagent',
-      '▶ CI script',
-      '  ✔ review.sh outputs valid JSON',
+      '▶ continuous integration script',
+      '  ✔ review.sh outputs valid JavaScript Object Notation',
       'ℹ tests 12',
       'ℹ pass 12',
       'ℹ fail 0',
@@ -69,7 +75,7 @@ const labTestOutputs: Record<string, { failing: string[]; passing: string[] }> =
       '  ✔ reports missing required fields',
       '  ✔ validates field types correctly',
       '▶ Part 2: extractWithRetry',
-      '  ✔ parses and validates JSON',
+      '  ✔ parses and validates JavaScript Object Notation',
       '  ✔ retries on retryable errors',
       '▶ Part 3: pairBatchResults',
       '  ✔ matches by custom_id',
@@ -91,7 +97,7 @@ const labTestOutputs: Record<string, { failing: string[]; passing: string[] }> =
       '  ✔ routes low confidence fields to human',
       '▶ Part 3: stratifiedSample',
       '  ✔ samples from each stratum',
-      '  ✔ never duplicates IDs',
+      '  ✔ never duplicates identifiers',
       'ℹ tests 10',
       'ℹ pass 10',
       'ℹ fail 0',
@@ -114,7 +120,7 @@ export function Lab({ labs, domains, domainId, completed, onCompletedChange }: {
   const runCommand = useCallback(() => {
     if (!command.trim() || !lab) return
 
-    const outputs = labTestOutputs[lab.domainId]
+    const outputs = lab.labId.startsWith('mock-') ? mockLabOutputs : labTestOutputs[lab.domainId]
     const labId = lab.labId
 
     // Simulate terminal output based on command
@@ -182,7 +188,7 @@ export function Lab({ labs, domains, domainId, completed, onCompletedChange }: {
     <article>
       <div className="flex items-center justify-between">
         <h2 className="text-xl font-semibold">Lab: {domains.find((d) => d.id === lab.domainId)?.name}</h2>
-        <a href="#home" className="text-sm text-gray-600 hover:text-blue-700">← Home</a>
+        <a href="#track" className="text-sm text-muted hover:text-accent">Back to overview</a>
       </div>
       {/* HTML rendered at build time from the repository's own Markdown (scripts/build-index.ts). */}
       <div className="doc" dangerouslySetInnerHTML={{ __html: lab.html }} />
@@ -190,13 +196,13 @@ export function Lab({ labs, domains, domainId, completed, onCompletedChange }: {
       {/* Interactive terminal simulation */}
       <div className="mt-8">
         <h3 className="font-medium mb-2">Terminal simulation</h3>
-        <div className="overflow-x-auto rounded bg-gray-900 p-4 font-mono text-sm">
+        <div className="overflow-x-auto rounded bg-ink p-4 font-mono text-sm">
           {/* Terminal prompt and command input */}
           <div className="mb-2">
-            <span className="text-green-400">{outputStage === 'passed' ? '✔' : '$'}</span>{' '}
+            <span className="text-pass">{outputStage === 'passed' ? '✔' : '$'}</span>{' '}
             <input
               type="text"
-              className="bg-gray-900 text-green-400 outline-none"
+              className="bg-ink text-pass outline-none"
               value={command}
               onChange={(e) => setCommand(e.target.value)}
               onKeyPress={handleKeyPress}
@@ -206,7 +212,7 @@ export function Lab({ labs, domains, domainId, completed, onCompletedChange }: {
 
           {/* Terminal output */}
           {output.length > 0 && (
-            <pre className="text-green-400 whitespace-pre-wrap">
+            <pre className="text-pass whitespace-pre-wrap">
               {output.map((line: string, i: number) => (
                 <div key={i}>{line}</div>
               ))}
@@ -220,7 +226,7 @@ export function Lab({ labs, domains, domainId, completed, onCompletedChange }: {
 
           {/* Final result */}
           {outputStage === 'passed' && (
-            <div className="text-green-400 mt-2">
+            <div className="text-pass mt-2">
               ✓ All tests passed!
             </div>
           )}
@@ -228,25 +234,25 @@ export function Lab({ labs, domains, domainId, completed, onCompletedChange }: {
 
         {/* Available commands */}
         <div className="mt-3">
-          <p className="text-xs text-gray-500">Available commands:</p>
+          <p className="text-xs text-muted">Available commands:</p>
           <div className="flex flex-wrap gap-2 mt-1">
-            <code className="bg-gray-200 px-2 py-0.5 rounded text-xs cursor-pointer hover:bg-gray-300" onClick={() => setCommand('npm run check')}>
+            <code className="bg-rule px-2 py-0.5 rounded text-xs cursor-pointer hover:bg-rule" onClick={() => setCommand('npm run check')}>
               npm run check
             </code>
-            <code className="bg-gray-200 px-2 py-0.5 rounded text-xs cursor-pointer hover:bg-gray-300" onClick={() => setCommand('npm run start')}>
+            <code className="bg-rule px-2 py-0.5 rounded text-xs cursor-pointer hover:bg-rule" onClick={() => setCommand('npm run start')}>
               npm run start
             </code>
-            <code className="bg-gray-200 px-2 py-0.5 rounded text-xs cursor-pointer hover:bg-gray-300" onClick={() => setCommand('cat solution/agent.ts')}>
+            <code className="bg-rule px-2 py-0.5 rounded text-xs cursor-pointer hover:bg-rule" onClick={() => setCommand('cat solution/agent.ts')}>
               cat solution/agent.ts
             </code>
-            <code className="bg-gray-200 px-2 py-0.5 rounded text-xs cursor-pointer hover:bg-gray-300" onClick={() => setCommand('ls -la')}>
+            <code className="bg-rule px-2 py-0.5 rounded text-xs cursor-pointer hover:bg-rule" onClick={() => setCommand('ls -la')}>
               ls -la
             </code>
           </div>
         </div>
       </div>
 
-      <label className="mt-8 flex items-start gap-2 rounded border border-gray-300 bg-gray-50 p-4">
+      <label className="mt-8 flex items-start gap-2 rounded border border-rule bg-paper p-4">
         <input
           type="checkbox"
           className="mt-1"

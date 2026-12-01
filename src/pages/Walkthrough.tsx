@@ -25,7 +25,7 @@ export function Walkthrough({ walkthroughs, domains, domainId, anchor, onSeen }:
     <article>
       <div className="flex items-center justify-between">
         <h2 className="text-xl font-semibold">{page.title}</h2>
-        <a href="#home" className="text-sm text-gray-600 hover:text-blue-700">← Home</a>
+        <a href="#track" className="text-sm text-muted hover:text-accent">Back to overview</a>
       </div>
       {/* HTML rendered at build time from the repository's own Markdown (scripts/build-index.ts). */}
       <div className="doc" dangerouslySetInnerHTML={{ __html: page.introHtml }} />
@@ -55,9 +55,9 @@ export function DocIndex({ kind, label, pages, domains }: {
           return (
             <li key={d.id}>
               {available ? (
-                <a className="text-blue-700 underline" href={`#${kind}-${d.id}`}>{d.name}</a>
+                <a className="text-accent underline" href={`#${kind}-${d.id}`}>{d.name}</a>
               ) : (
-                <span className="text-gray-500">{d.name} (coming soon)</span>
+                <span className="text-muted">{d.name} (coming soon)</span>
               )}
             </li>
           )

@@ -1,4 +1,8 @@
 import { expect, test, type Page } from '@playwright/test'
+import { signedIn } from './session.ts'
+
+test.beforeEach(async ({ page }) => signedIn(page))
+
 
 async function startHardD1Drill(page: Page, explainImmediately: boolean) {
   await page.goto('#drill')
