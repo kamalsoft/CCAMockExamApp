@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 import { signedIn } from './session.ts'
 
 // Every main screen, in three colour themes, must pass the WCAG 2.x A and AA automated checks.
-const screens = ['#track', '#drill', '#exam', '#walkthrough-d1', '#lab-d1', '#progress', '#bank', '#settings']
+const screens = ['#track', '#drill', '#exam', '#walkthrough-d1', '#lab-d1', '#progress', '#bank', '#settings', '#help']
 const themes = ['light', 'dark', 'high-contrast']
 
 for (const theme of themes) {

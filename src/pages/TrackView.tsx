@@ -6,6 +6,7 @@ import { Drill } from './Drill.tsx'
 import { Exam } from './Exam.tsx'
 import { Lab } from './Lab.tsx'
 import { Progress } from './Progress.tsx'
+import { Help } from './Help.tsx'
 import SettingsPage from './Settings.tsx'
 import { TrackHome } from './Home.tsx'
 import { Walkthrough } from './Walkthrough.tsx'
@@ -26,6 +27,7 @@ const pages = [
   { id: 'progress', label: 'Progress' },
   { id: 'bank', label: 'Question Bank' },
   { id: 'settings', label: 'Settings' },
+  { id: 'help', label: 'Help' },
 ] as const
 
 // The chosen track's content and its saved progress. Remounted per track, so progress never mixes between tracks.
@@ -156,6 +158,7 @@ export function TrackView({ track, route, name, onChangeTrack, onSignOut }: {
       {route.page === 'bank' && (
         <Bank domains={content.domains} questions={content.questions} bank={content.bank} />
       )}
+      {route.page === 'help' && <Help />}
       {route.page === 'settings' && (
         <SettingsPage bank={content.bank} layoutId={layoutId} onLayoutChange={chooseLayout} />
       )}
